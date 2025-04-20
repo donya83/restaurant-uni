@@ -160,9 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 $(document).ready(function () {
-  function initCarousel(id) {
-    const $carousel = $(id);
-
+  function initCarousel($carousel) {
     $carousel.owlCarousel({
       rtl: true,
       loop: false,
@@ -194,9 +192,10 @@ $(document).ready(function () {
     });
   }
 
-  // نوشیدنی‌های خنک و گرم
-  initCarousel("#owl-carousel2-1");
-  initCarousel("#owl-carousel2-2");
+  // همه‌ی carouselهایی که کلاس خاص دارن (نوشیدنی‌ها)
+  $(".beverage-carousel").each(function () {
+    initCarousel($(this));
+  });
 });
 
 

@@ -15,8 +15,12 @@ class MainController extends Controller
 
         $categories = Category::all();
 
-        return view('index' , [
-            'categories' => $categories,
+        $foodCategories = Category::where('type', 'food')->with('get_product')->get();
+        $drinkCategories = Category::where('type', 'drink')->with('get_product')->get();
+    
+        return view('index', [
+            'foodCategories' => $foodCategories,
+            'drinkCategories' => $drinkCategories,
         ]);
     }
 

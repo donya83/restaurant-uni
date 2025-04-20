@@ -896,12 +896,12 @@
 
 
     /* استایل‌های Owl Carousel 2-1*/
-    #owl-carousel2-1 .item {
+    .beverage-carousel .item {
     padding: 10px;
     }
 
-    #owl-carousel2-1 .owl-prev, 
-    #owl-carousel2-1 .owl-next {
+    .beverage-carousel .owl-prev, 
+    .beverage-carousel .owl-next {
     background: rgba(255, 255, 255, 0.1) !important;
     backdrop-filter: blur(8px);
     border: 2px solid #b88c4a !important;
@@ -917,16 +917,16 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
 
-    #owl-carousel2-1 .owl-prev:hover, 
-    #owl-carousel2-1 .owl-next:hover {
+    .beverage-carousel .owl-prev:hover, 
+    .beverage-carousel .owl-next:hover {
     background: #b88c4a !important;
     color: #fff !important;
     transform: scale(1.1);
     box-shadow: 0 6px 20px rgba(184, 140, 74, 0.6);
     }
 
-    #owl-carousel2-1 .owl-prev.disabled, 
-    #owl-carousel2-1 .owl-next.disabled {
+    .beverage-carousel .owl-prev.disabled, 
+    .beverage-carousel .owl-next.disabled {
     background: rgba(180, 180, 180, 0.15) !important;
     border-color: #888 !important;
     color: #aaa !important;
@@ -937,17 +937,17 @@
     transform: scale(1);
     }
 
-    #owl-carousel2-1 .owl-prev:hover, 
-    #owl-carousel2-1 .owl-next:hover {
+    .beverage-carousel .owl-prev:hover, 
+    .beverage-carousel .owl-next:hover {
     background: #a67c40 !important;
     }
 
-    #owl-carousel2-1 .owl-theme .owl-nav [class*="owl-"]:hover {
+    .beverage-carousel .owl-theme .owl-nav [class*="owl-"]:hover {
     background: #b88c4a !important;
     border-radius: 50% !important;
     }
 
-    #owl-carousel2-1 .owl-theme .owl-nav [class*="owl-"] {
+    .beverage-carousel .owl-theme .owl-nav [class*="owl-"] {
     background: none !important;
     }
     .owl-theme .owl-nav [class*="owl-"]:hover{
@@ -957,7 +957,7 @@
     background: none;
     }
 
-    #owl-carousel2-1 .owl-nav {
+    .beverage-carousel .owl-nav {
     display: flex;
     justify-content: space-between;
     position: relative;
@@ -971,7 +971,7 @@
     text-align: center;
     }
 
-    #owl-carousel2-1 .owl-nav button.owl-prev::before {
+    .beverage-carousel .owl-nav button.owl-prev::before {
         content: "\f104"; /* آیکون چپ از Font Awesome */
         font-family: "Font Awesome 6 Free";
         font-weight: 900;
@@ -980,7 +980,7 @@
         transform: scaleX(-1);
     }
     
-    #owl-carousel2-1 .owl-nav button.owl-next::before {
+    .beverage-carousel .owl-nav button.owl-next::before {
         content: "\f105"; /* آیکون راست از Font Awesome */
         font-family: "Font Awesome 6 Free";
         font-weight: 900;
@@ -989,66 +989,11 @@
         transform: scaleX(-1);
     }
     
-    #owl-carousel2-1 .owl-nav button span {
+    .beverage-carousel .owl-nav button span {
         display: none;
     }
 
 
-    /* استایل‌های Owl Carousel 2-2*/
-    #owl-carousel2-2 .item {
-    padding: 10px;
-    }
-
-    #owl-carousel2-2 .owl-prev, 
-    #owl-carousel2-2 .owl-next {
-    background: rgba(255, 255, 255, 0.1) !important;
-    backdrop-filter: blur(8px);
-    border: 2px solid #b88c4a !important;
-    color: #b88c4a !important;
-    width: 50px;
-    height: 50px;
-    border-radius: 50% !important;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    }
-
-    #owl-carousel2-2 .owl-prev:hover, 
-    #owl-carousel2-1 .owl-next:hover {
-    background: #b88c4a !important;
-    color: #fff !important;
-    transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(184, 140, 74, 0.6);
-    }
-
-    #owl-carousel2-2 .owl-prev.disabled, 
-    #owl-carousel2-2 .owl-next.disabled {
-    background: rgba(180, 180, 180, 0.15) !important;
-    border-color: #888 !important;
-    color: #aaa !important;
-    cursor: not-allowed !important;
-    opacity: 0.5;
-    box-shadow: none;
-    pointer-events: none;
-    transform: scale(1);
-    }
-
-    #owl-carousel2-2 .owl-prev:hover, 
-    #owl-carousel2-2 .owl-next:hover {
-    background: #a67c40 !important;
-    }
-
-    #owl-carousel2-2 .owl-theme .owl-nav [class*="owl-"]:hover {
-    background: #b88c4a !important;
-    border-radius: 50% !important;
-    }
-
-    #owl-carousel2-2 .owl-theme .owl-nav [class*="owl-"] {
-    background: none !important;
-    }
     .owl-theme .owl-nav [class*="owl-"]:hover{
     background: none;
     }
@@ -1057,48 +1002,11 @@
     display: none;
     }
 
-    #owl-carousel2-2 .owl-nav {
-    display: flex;
-    justify-content: space-between;
-    position: relative;
-    top: -72px;
-    margin-left: -50px;
-    margin-right: -50px;
-    }
-    .owl-item{
-    display: flex;
-    justify-content: center;
-    text-align: center;
-    }
-
-    #owl-carousel2-2 .owl-nav button.owl-prev::before {
-        content: "\f104"; /* آیکون چپ از Font Awesome */
-        font-family: "Font Awesome 6 Free";
-        font-weight: 900;
-        font-size: 20px;
-        color: #ffffff;
-        transform: scaleX(-1);
-    }
-    
-    #owl-carousel2-2 .owl-nav button.owl-next::before {
-        content: "\f105"; /* آیکون راست از Font Awesome */
-        font-family: "Font Awesome 6 Free";
-        font-weight: 900;
-        font-size: 20px;
-        color: #ffffff;
-        transform: scaleX(-1);
-    }
-    
-    #owl-carousel2-2 .owl-nav button span {
-        display: none;
-    }
 
     /* پنهان کردن دکمه‌های ناوبری در موبایل و تبلت */
 @media (max-width: 850px) {
     .carousel-category .owl-nav,
-    #owl-carousel1-2 .owl-nav,
-    #owl-carousel2-1 .owl-nav,
-    #owl-carousel2-2 .owl-nav {
+    .beverage-carousel .owl-nav, .owl-nav {
       display: none !important;
     }
   }

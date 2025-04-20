@@ -13,299 +13,63 @@
 
       
       <!-- استفاده از Owl Carousel -->
-      
-      @foreach($categories as $category)
-
-      <!--hr-->
-      <div id="pastas" class="sharp-hr-container">
+<!-- food section-->
+@foreach($foodCategories as $category)
+<!--hr-->
+    <div class="sharp-hr-container mt-5">
         <hr class="sharp-hr" />
-        <span class="highlight-text">⊹⊱{{ $category->title }}⊰⊹</span>
+        <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
         <hr class="sharp-hr" />
-      </div>
-  
-      <div class="owl-carousel owl-theme carousel-category" id="owl-carousel1-{{ $category->id }}">
-          @foreach($category->get_product->chunk(2) as $chunk)
-              <div class="item pt-4">
-                  <div class="row g-4 h-100">
-                      @foreach($chunk as $product)
-                          <div class="col-lg-12 col-md-6" style="cursor: pointer">
-                              <div class="card h-100">
-                                  <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
-                                  <h3>{{ $product->title }}</h3>
-                                  <p>{{ $product->description }}</p>
-                                  <div class="price">{{ number_format($product->price) }} تومان</div>
-                              </div>
-                          </div>
-                      @endforeach
-                  </div>
-              </div>
-          @endforeach
-      </div>
-  @endforeach
-  
+    </div>
+<!-- food section-->
+    <div class="owl-carousel owl-theme carousel-category" id="owl-carousel1-{{ $category->id }}">
+        @foreach($category->get_product->chunk(2) as $chunk)
+            <div class="item pt-4">
+                <div class="row g-4 h-100">
+                    @foreach($chunk as $product)
+                        <div class="col-lg-12 col-md-6" style="cursor: pointer">
+                            <div class="card h-100">
+                                <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
+                                <h3>{{ $product->title }}</h3>
+                                <p>{{ $product->description }}</p>
+                                <div class="price">{{ number_format($product->price) }} تومان</div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endforeach
+    </div>
+@endforeach
 
 
-
-      <div class="owl-carousel owl-theme" id="owl-carousel1-2">
-        <div class="item pt-4">
-          <div class="row g-4 h-100">
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish1.png"
-                  alt="شیو رامِن"
-                />
-                <h3>شیو رامِن</h3>
-                <p>طعم یک سوپ سبک دریایی</p>
-                <div class="price">$28.000</div>
-              </div>
-            </div>
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish2.png"
-                  alt="شویو رامِن"
-                />
-                <h3>شویو رامِن</h3>
-                <p>سوپ مرغ با ادویه‌ها و سس سویا</p>
-                <div class="price">$30.000</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="item pt-4">
-          <div class="row g-4 h-100">
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish5.png"
-                  alt="رامِن کوبه"
-                />
-                <h3>رامِن کوبه</h3>
-                <p>برش‌های گوشت با ترشی کلم و پیازچه پر شده است</p>
-                <div class="price">$28.000</div>
-              </div>
-            </div>
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish4.png"
-                  alt="هاکوداته رامِن"
-                />
-                <h3>هاکوداته رامِن</h3>
-                <p>استفاده از پودر پنیر به عنوان طعم‌دهنده برای رامِن</p>
-                <div class="price">$27.000</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="item pt-4">
-          <div class="row g-4 h-100">
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish1.png"
-                  alt="میسو رامِن"
-                />
-                <h3>میسو رامِن</h3>
-                <p>پاستای میسو طعم شور به سوپ رامِن می‌دهد</p>
-                <div class="price">$25.000</div>
-              </div>
-            </div>
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish4.png"
-                  alt="تونکوتسو رامِن"
-                />
-                <h3>تونکوتسو رامِن</h3>
-                <p>این رامِن سفید رنگ است و بافت غلیظی دارد</p>
-                <div class="price">$32.000</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="item pt-4">
-          <div class="row g-4 h-100">
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish1.png"
-                  alt="شیو رامِن"
-                />
-                <h3>شیو رامِن</h3>
-                <p>طعم یک سوپ سبک دریایی</p>
-                <div class="price">$28.000</div>
-              </div>
-            </div>
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish2.png"
-                  alt="شویو رامِن"
-                />
-                <h3>شویو رامِن</h3>
-                <p>سوپ مرغ با ادویه‌ها و سس سویا</p>
-                <div class="price">$30.000</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="item pt-4">
-          <div class="row g-4 h-100">
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish5.png"
-                  alt="رامِن کوبه"
-                />
-                <h3>رامِن کوبه</h3>
-                <p>برش‌های گوشت با ترشی کلم و پیازچه پر شده است</p>
-                <div class="price">$28.000</div>
-              </div>
-            </div>
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish4.png"
-                  alt="هاکوداته رامِن"
-                />
-                <h3>هاکوداته رامِن</h3>
-                <p>استفاده از پودر پنیر به عنوان طعم‌دهنده برای رامِن</p>
-                <div class="price">$27.000</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="item pt-4">
-          <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-2 g-4">
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish2.png"
-                  alt="میسو رامِن"
-                />
-                <h3>میسو رامِن</h3>
-                <p>پاستای میسو طعم شور به سوپ رامِن می‌دهد</p>
-                <div class="price">$25.000</div>
-              </div>
-            </div>
-            <div class="col-lg-12 col-md-6" style="cursor: pointer">
-              <div class="card h-100">
-                <img
-                  src="/assets/img/dish4.png"
-                  alt="تونکوتسو رامِن"
-                />
-                <h3>تونکوتسو رامِن</h3>
-                <p>این رامِن سفید رنگ است و بافت غلیظی دارد</p>
-                <div class="price">$32.000</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
       <!--drinks-->
       <h2 class="section-title">🥤 نوشیدنی‌ها</h2>
-      <!--hr-->
-      <div id="cold_drinks" class="sharp-hr-container">
-        <hr class="sharp-hr" />
-        <span class="highlight-text">⊹⊱نوشیدنی‌های خنک⊰⊹</span>
-        <hr class="sharp-hr" />
-      </div>
-      <!-- drinks section 1-->
-      <div class="beverage-bar owl-carousel owl-theme" id="owl-carousel2-1">
-        <div class="drink-item item" style="cursor: pointer">
-          <img
-            src="/assets/img/drink1.png"
-            alt="چای لیمو"
-          />
-          <h4>چای لیمو</h4>
-          <p class="price">$12.000</p>
-        </div>
-        <div class="drink-item item" style="cursor: pointer">
-          <img
-            src="/assets/img/drink1.png"
-            alt="آب پرتقال"
-          />
-          <h4>آب پرتقال</h4>
-          <p class="price">$15.000</p>
-        </div>
-        <div class="drink-item item" style="cursor: pointer">
-          <img src="/assets/img/drink2.png" alt="لیموناد" />
-          <h4>لیموناد</h4>
-          <p class="price">$14.000</p>
-        </div>
-        <div class="drink-item item" style="cursor: pointer">
-          <img src="/assets/img/drink3.png" alt="شکلات" />
-          <h4>شکلات</h4>
-          <p class="price">$15.000</p>
-        </div>
-        <div class="drink-item item" style="cursor: pointer">
-          <img src="/assets/img/drink4.png" alt="هاوایی" />
-          <h4>هاوایی</h4>
-          <p class="price">$17.000</p>
-        </div>
-        <div class="drink-item item" style="cursor: pointer">
-          <img
-            src="/assets/img/drink5.png"
-            alt="توت فرنگی"
-          />
-          <h4>توت فرنگی</h4>
-          <p class="price">$18.000</p>
-        </div>
-      </div>
 
+      @foreach($drinkCategories as $category)
       <!--hr-->
-      <div id="hot_drinks" class="sharp-hr-container">
-        <hr class="sharp-hr" />
-        <span class="highlight-text">⊹⊱نوشیدنی‌های گرم⊰⊹</span>
-        <hr class="sharp-hr" />
+      <div class="sharp-hr-container">
+          <hr class="sharp-hr" />
+          <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
+          <hr class="sharp-hr" />
       </div>
-      <!-- drinks section 2-->
-      <div class="beverage-bar owl-carousel owl-theme" id="owl-carousel2-2">
-        <div class="drink-item item" style="cursor: pointer">
-          <img
-            src="/assets/img/drink1.png"
-            alt="چای لیمو"
-          />
-          <h4>چای لیمو</h4>
-          <p class="price">$12.000</p>
-        </div>
-        <div class="drink-item item" style="cursor: pointer">
-          <img
-            src="/assets/img/drink1.png"
-            alt="آب پرتقال"
-          />
-          <h4>آب پرتقال</h4>
-          <p class="price">$15.000</p>
-        </div>
-        <div class="drink-item item" style="cursor: pointer">
-          <img src="/assets/img/drink2.png" alt="لیموناد" />
-          <h4>لیموناد</h4>
-          <p class="price">$14.000</p>
-        </div>
-        <div class="drink-item item" style="cursor: pointer">
-          <img src="/assets/img/drink3.png" alt="شکلات" />
-          <h4>شکلات</h4>
-          <p class="price">$15.000</p>
-        </div>
-        <div class="drink-item item" style="cursor: pointer">
-          <img src="/assets/img/drink4.png" alt="هاوایی" />
-          <h4>هاوایی</h4>
-          <p class="price">$17.000</p>
-        </div>
-        <div class="drink-item item" style="cursor: pointer">
-          <img
-            src="/assets/img/drink5.png"
-            alt="توت فرنگی"
-          />
-          <h4>توت فرنگی</h4>
-          <p class="price">$18.000</p>
-        </div>
+  
+      <div class="beverage-bar owl-carousel owl-theme beverage-carousel" id="owl-carousel2-{{ $category->id }}">
+          @foreach($category->get_product as $product)
+              <div class="drink-item item" style="cursor: pointer">
+                  <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
+                  <h4>{{ $product->title }}</h4>
+                  <p class="price">{{ number_format($product->price) }} تومان</p>
+              </div>
+          @endforeach
       </div>
+  @endforeach    
+  
+  
 
     </div>
+
 
     <!-- Modal for Product Details -->
     <div
