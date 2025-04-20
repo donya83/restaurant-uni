@@ -245,49 +245,42 @@ $(document).ready(function () {
   }
 
   // تابع باز کردن مدال
-  function openModalWithItem(item, index, type = 'drink') {
-    const img = item.querySelector('img').src;
-    const title = item.querySelector('h3, h4').textContent;
-    const price = item.querySelector('.price').textContent;
-
+  function openModalWithItem(item) {
+    const img = item.dataset.image;
+    const title = item.dataset.title;
+    const description = item.dataset.description;
+    const price = item.dataset.price;
+    const likes = item.dataset.likes || 0;
+    const rate = item.dataset.rate || 0;
+  
     document.getElementById('modalImage').src = img;
     document.getElementById('modalTitle').textContent = title;
-
-    // توضیح بر اساس نوع
-    if (type === 'drink') {
-      document.getElementById('modalDescription').textContent = drinkDescriptions[index] || 'نوشیدنی خوشمزه!';
-    } else {
-      document.getElementById('modalDescription').textContent = cardDescriptions[index] || 'محصول ویژه!';
-    }
-
+    document.getElementById('modalDescription').textContent = description;
     document.getElementById('modalPrice').textContent = price;
-    modalEl.dataset.index = (type === 'drink' ? index : index + 1000);
-
-    document.getElementById('likeCount').textContent = liked[modalEl.dataset.index]?.count || 0;
-    renderStars(modalEl.dataset.index);
-
+    document.getElementById('likeCount').textContent = likes;
+  
+    const index = title + price; // یا هر شناسه منحصر به فردی برای تمایز
+    modalEl.dataset.index = index;
+  
+    liked[index] = { count: parseInt(likes), done: false };
+    rated[index] = parseInt(rate);
+  
+    renderStars(index);
+  
     const modal = new bootstrap.Modal(modalEl);
     modal.show();
   }
 
+  
+  
   document.addEventListener('DOMContentLoaded', () => {
-    // آیتم‌های Carousel
-    const drinkItems = document.querySelectorAll('.drink-item');
-    drinkItems.forEach((item, index) => {
+    document.querySelectorAll('.card, .drink-item').forEach(item => {
       item.addEventListener('click', () => {
-        openModalWithItem(item, index, 'drink');
-      });
-    });
-
-    // کارت‌های کلاسیک
-    const cardItems = document.querySelectorAll('.card');
-    cardItems.forEach((card, index) => {
-      card.addEventListener('click', () => {
-        openModalWithItem(card, index, 'card');
+        openModalWithItem(item);
       });
     });
   });
-
+  
   // لایک
   likeBtn.addEventListener('click', () => {
     const index = modalEl.dataset.index;

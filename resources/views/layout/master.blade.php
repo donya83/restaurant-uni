@@ -47,22 +47,20 @@
                     <ul
                     class="dropdown-menu dropdown-menu-end glass-dropdown"
                     aria-labelledby="categoryMenu">
-                    <li>
-                        <a class="dropdown-item" href="#pastas">
-                            <i class="fas fa-utensils"></i> پاستاها</a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="#pizzas">
-                            <i class="fas fa-pizza-slice"></i> پیتزاها</a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="#cold_drinks">
-                            <i class="fas fa-glass-whiskey"></i> نوشیدنی‌های خنک</a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="#hot_drinks">
-                            <i class="fas fa-glass-whiskey"></i> نوشیدنی‌های گرم</a>
-                    </li>
+                    @foreach($foodCategories as $category)
+                        <li>
+                        <a class="dropdown-item" href="#category-{{ $category->id }}">
+                            <i class="fas fa-utensils"></i> {{ $category->title }}
+                        </a>
+                        </li>
+                    @endforeach     
+                    @foreach($drinkCategories as $category)
+                        <li>
+                        <a class="dropdown-item" href="#category-{{ $category->id }}">
+                            <i class="fas fa-cocktail"></i> {{ $category->title }}
+                        </a>
+                        </li>
+                    @endforeach               
                     </ul>
                 </div>
                 <a href="#" class="nav-link active">
@@ -102,20 +100,20 @@
                     <i class="fas fa-chevron-down arrow-icon"></i>
                 </div>
                 <ul class="sub-categories">
+                    @foreach($foodCategories as $category)
+                        <li>
+                        <a class="dropdown-item" href="#category-{{ $category->id }}">
+                            <i class="fas fa-utensils"></i> {{ $category->title }}
+                        </a>
+                        </li>
+                    @endforeach     
+                    @foreach($drinkCategories as $category)
                     <li>
-                    <a href="#pastas"><i class="fas fa-utensils"></i> پاستاها</a>
+                    <a class="dropdown-item" href="#category-{{ $category->id }}">
+                        <i class="fas fa-cocktail"></i> {{ $category->title }}
+                    </a>
                     </li>
-                    <li>
-                    <a href="#pizzas"><i class="fas fa-pizza-slice"></i> پیتزاها</a>
-                    </li>
-                    <li>
-                    <a href="#cold_drinks"
-                        ><i class="fas fa-glass-whiskey"></i>نوشیدنی‌های خنک</a>
-                    </li>
-                    <li>
-                    <a href="#hot_drinks"
-                        ><i class="fas fa-glass-whiskey"></i>نوشیدنی‌های گرم</a>
-                    </li>
+                @endforeach               
                 </ul>
                 </li>
                 <li>
