@@ -8,9 +8,9 @@
         href="https://fonts.googleapis.com/css2?family=Vazir:wght@400;500;600&display=swap"
         rel="stylesheet"/>
         <!-- اضافه کردن لینک بوت‌استرپ -->
-        <link
-        rel="stylesheet"
-        href="/assets/bootstrap-5.3/css/bootstrap.min.css"/>
+        <link rel="stylesheet" href="/assets/bootstrap-5.3/css/bootstrap.min.css"/>
+        <!-- fontawesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
         <!-- fontawesome pro -->
         <link rel="stylesheet" href="/assets/fontawesome/css/all.css">
         <!-- لینک owlcarousel -->

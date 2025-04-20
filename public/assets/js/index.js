@@ -90,70 +90,73 @@ document.addEventListener('DOMContentLoaded', () => {
 
   
 
-$(document).ready(function () {
-  function initCarousel(id) {
-      const $owl = $(id);
+  $(document).ready(function () {
+    function initCarousel(id) {
+        const $owl = $(id);
 
-      $owl.owlCarousel({
-          rtl: true,
-          loop: false,
-          margin: 20,
-          nav: true,
-          dots: false,
-          responsive: {
-              0: {
-                  items: 1.2,
-                  margin: 10,
-                  nav: false
-              },
-              576: {
-                  items: 1.5,
-                  margin: 15,
-                  nav: false,
-              },
-              768: {
-                  items: 1.5,
-                  margin: 15,
-                  nav: false,
-                  dots:true,
-              },
-              992: {
-                  items: 2,
-                  margin: 20,
-                  nav: false
-              },
-              1200: {
-                  items: 3,
-                  margin: 24,
-                  nav: true
-              }
-          },
-          navText: [
-              '<span class="owl-prev-btn">&larr;</span>',
-              '<span class="owl-next-btn">&rarr;</span>'
-          ],
-          onInitialized: updateNavButtons,
-          onChanged: updateNavButtons
-      });
+        $owl.owlCarousel({
+            rtl: true,
+            loop: false,
+            margin: 20,
+            nav: true,
+            dots: false,
+            responsive: {
+                0: {
+                    items: 1.2,
+                    margin: 10,
+                    nav: false
+                },
+                576: {
+                    items: 1.5,
+                    margin: 15,
+                    nav: false,
+                },
+                768: {
+                    items: 1.5,
+                    margin: 15,
+                    nav: false,
+                    dots:true,
+                },
+                992: {
+                    items: 2,
+                    margin: 20,
+                    nav: false
+                },
+                1200: {
+                    items: 3,
+                    margin: 24,
+                    nav: true
+                }
+            },
+            navText: [
+                '<span class="owl-prev-btn">&larr;</span>',
+                '<span class="owl-next-btn">&rarr;</span>'
+            ],
+            onInitialized: updateNavButtons,
+            onChanged: updateNavButtons
+        });
 
-      function updateNavButtons(event) {
-          const current = event.item.index;
-          const total = event.item.count;
-          const $prev = $(id).find(".owl-prev");
-          const $next = $(id).find(".owl-next");
+        function updateNavButtons(event) {
+            const current = event.item.index;
+            const total = event.item.count;
+            const $prev = $(id).find(".owl-prev");
+            const $next = $(id).find(".owl-next");
 
-          $prev.removeClass("disabled");
-          $next.removeClass("disabled");
+            $prev.removeClass("disabled");
+            $next.removeClass("disabled");
 
-          if (current === 0) $prev.addClass("disabled");
-          if (current >= total - event.page.size) $next.addClass("disabled");
-      }
-  }
+            if (current === 0) $prev.addClass("disabled");
+            if (current >= total - event.page.size) $next.addClass("disabled");
+        }
+    }
 
-  // لیست همه‌ی carouselها
-  initCarousel("#owl-carousel1-1");
-  initCarousel("#owl-carousel1-2");
+    // همه‌ی کاروسل‌ها رو پیدا کن و initialize کن
+    $(".carousel-category").each(function () {
+        const id = "#" + $(this).attr("id");
+        initCarousel(id);
+    });
 });
+
 
 
 $(document).ready(function () {
