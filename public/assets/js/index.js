@@ -200,138 +200,123 @@ $(document).ready(function () {
 
 
 
+
+
     
-  let liked = {};
-  let rated = {};
+let liked = {};
+let userRated = {};
+let productRated = {};
 
-  const likeBtn = document.getElementById('likeBtn');
-  const starsContainer = document.getElementById('stars');
-  const modalEl = document.getElementById('productModal');
+const likeBtn = document.getElementById('likeBtn');
+const starsContainer = document.getElementById('stars');  // برای امتیاز محصول
+const starsUser = document.getElementById('starsUser');  // برای امتیاز شما
+const modalEl = document.getElementById('productModal');
+const messageToastEl = document.getElementById('messageToast');
+const messageToast = new bootstrap.Toast(messageToastEl, { delay: 3000 });
+const messageToastBody = document.getElementById('messageToastBody');
 
-  // توضیحات اختصاصی
-  const drinkDescriptions = [
-    'چای لیمو تازه با رایحه لیموی طبیعی',
-    'آب پرتقال طبیعی و خنک',
-    'لیموناد خونگی با یخ',
-    'هات چاکلت خوش‌عطر و گرم',
-    'نوشیدنی استوایی هاوایی با میوه‌های تازه',
-    'نوشیدنی توت فرنگی خنک و شیرین'
-  ];
-
-  const cardDescriptions = [
-    'کارت شماره 1 - معرفی محصول خاص',
-    'کارت شماره 2 - تجربه‌ای متفاوت',
-    'کارت شماره 3 - ترکیب طعم و هنر',
-    'کارت شماره 4 - لذت واقعی',
-    'کارت شماره 5 - کیفیت بی‌نظیر',
-    'کارت شماره 6 - محصول ویژه امروز'
-  ];
-
-  // Toast setup
-  const messageToastEl = document.getElementById('messageToast');
-  const messageToast = new bootstrap.Toast(messageToastEl, { delay: 3000 });
-  const messageToastBody = document.getElementById('messageToastBody');
-
-  function showMessage(message, type = 'info') {
-    messageToastEl.classList.remove('bg-success', 'bg-danger', 'bg-warning', 'bg-info');
-    messageToastEl.classList.add(`bg-${type}`);
+// تابع برای نمایش پیام
+function showMessage(message, type = 'info') {
+    messageToastEl.className = `toast text-white bg-${type}`;
     messageToastBody.textContent = message;
-
-    messageToastEl.classList.add('showing');
     messageToast.show();
-    setTimeout(() => {
-      messageToastEl.classList.remove('showing');
-    }, 3500);
-  }
+}
 
-  // تابع باز کردن مدال
-  function openModalWithItem(item) {
+// تابع برای باز کردن مدال
+function openModalWithItem(item) {
     const img = item.dataset.image;
     const title = item.dataset.title;
     const description = item.dataset.description;
     const price = item.dataset.price;
     const likes = item.dataset.likes || 0;
     const rate = item.dataset.rate || 0;
-  
+
     document.getElementById('modalImage').src = img;
     document.getElementById('modalTitle').textContent = title;
     document.getElementById('modalDescription').textContent = description;
     document.getElementById('modalPrice').textContent = price;
     document.getElementById('likeCount').textContent = likes;
-  
-    const index = title + price; // یا هر شناسه منحصر به فردی برای تمایز
+
+    const index = title + price;
     modalEl.dataset.index = index;
-  
+
     liked[index] = { count: parseInt(likes), done: false };
-    rated[index] = parseInt(rate);
-  
-    renderStars(index);
-  
+    productRated[index] = parseInt(rate);
+    if (!(index in userRated)) userRated[index] = 0;
+
+    renderProductStars(index);
+    renderUserStars(index);
+
     const modal = new bootstrap.Modal(modalEl);
     modal.show();
-  }
+}
 
-  
-  
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.card, .drink-item').forEach(item => {
-      item.addEventListener('click', () => {
-        openModalWithItem(item);
-      });
-    });
-  });
-  
-  // لایک
-  likeBtn.addEventListener('click', () => {
-    const index = modalEl.dataset.index;
-
-    if (!liked[index]) liked[index] = { count: 0, done: false };
-
-    if (liked[index].done) {
-      liked[index].count = Math.max(0, liked[index].count - 1);
-      liked[index].done = false;
-      showMessage('❌ لایک شما لغو شد.', 'warning');
-    } else {
-      liked[index].count++;
-      liked[index].done = true;
-      showMessage('❤️ لایک شما ثبت شد.', 'success');
-    }
-
-    document.getElementById('likeCount').textContent = liked[index]?.count || 0;
-  });
-
-  // امتیازدهی
-  function renderStars(index) {
+// تابع برای نمایش ستاره‌ها برای محصول
+function renderProductStars(index) {
     starsContainer.innerHTML = '';
-    const rating = rated[index] || 0;
+    const rating = productRated[index] || 0;
 
     for (let i = 1; i <= 5; i++) {
-      const star = document.createElement('span');
-      star.textContent = i <= rating ? '★' : '☆';
-      star.style.cursor = 'pointer';
-      star.style.fontSize = '1.6rem';
-      star.style.color = i <= rating ? '#ffc107' : '#ccc';
-
-      star.addEventListener('click', () => {
-        if (rated[index] === i) {
-          rated[index] = 0;
-          showMessage('⭐ امتیاز حذف شد.', 'danger');
+        const star = document.createElement('i');
+        if (rating >= i) {
+            star.className = 'fas fa-star';
+        } else if (rating >= i - 0.5) {
+            star.className = 'fas fa-star-half-alt';
         } else {
-          rated[index] = i;
-          showMessage(`⭐ امتیاز ${i} ستاره ثبت شد.`, 'info');
+            star.className = 'far fa-star';
         }
-        renderStars(index);
-      });
 
-      starsContainer.appendChild(star);
+        star.style.color = '#ffc107';
+        star.style.fontSize = '1.6rem';
+        star.style.cursor = 'pointer';
+        star.style.marginLeft = '2px';
+        starsContainer.appendChild(star);
     }
-  }
+}
 
-  // سفارش
-  const orderToast = new bootstrap.Toast(document.getElementById('orderToast'));
-  document.getElementById('orderBtn').addEventListener('click', () => {
-    orderToast.show();
-  });
-  
+// تابع برای نمایش ستاره‌ها برای امتیاز شما
+function renderUserStars(index) {
+    starsUser.innerHTML = '';
+    const userRating = userRated[index] || 0;
 
+    for (let i = 1; i <= 5; i++) {
+        const star = document.createElement('i');
+        if (userRating >= i) {
+            star.className = 'fas fa-star';
+        } else if (userRating >= i - 0.5) {
+            star.className = 'fas fa-star-half-alt';
+        } else {
+            star.className = 'far fa-star';
+        }
+
+        star.style.color = '#ffc107';
+        star.style.fontSize = '1.6rem';
+        star.style.cursor = 'pointer';
+        star.style.marginLeft = '2px';
+
+        star.classList.add('star-animation');
+
+        // امتیازدهی با کلیک
+        star.addEventListener('click', () => {
+            if (userRated[index] === i) {
+                userRated[index] = 0;
+                showMessage('❌ امتیاز حذف شد.', 'danger');
+            } else {
+                userRated[index] = i;
+                showMessage(`⭐ امتیاز شما: ${i} ستاره ثبت شد.`, 'info');
+            }
+            renderUserStars(index);
+        });
+
+        starsUser.appendChild(star);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.card, .drink-item').forEach(item => {
+        item.addEventListener('click', () => {
+            openModalWithItem(item);
+        });
+    });
+});
   

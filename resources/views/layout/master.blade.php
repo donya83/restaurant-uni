@@ -196,7 +196,7 @@
         @yield('content')
         
         <!-- footer -->
-    <div class="footer">
+    <div class="footer mb-3">
         📧 hamnadullahbangash25@gmail.com | 📞 0335-0965617 | 📍 خیابان 123 هر
         مکانی، هر شهری
     </div>
