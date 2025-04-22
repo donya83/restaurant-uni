@@ -49,6 +49,7 @@
 
 
 
+
     <!--drinks-->
     <h2 class="section-title">🥤 نوشیدنی‌ها</h2>
 
@@ -126,7 +127,7 @@
         <div id="ratingSection" class="d-flex mt-3">
           <span>⭐ امتیاز کل:</span>
           <span id="rateValue" class="ms-2 me-2 text-warning fw-bold"></span>
-          <div id="stars" class="d-inline-block ms-2"></div>
+          <div id="stars" class="d-inline-block ms-2" style="direction: ltr"></div>
         </div>
 
         <div id="yourRatingSection" class="d-flex mt-3">
