@@ -202,8 +202,11 @@ $(document).ready(function () {
 
 
 
-    
+
+
+//بخش مدا
 let liked = {};
+let disliked = {};
 let userRated = {};
 let productRated = {};
 
@@ -229,18 +232,33 @@ function openModalWithItem(item) {
     const description = item.dataset.description;
     const price = item.dataset.price;
     const likes = item.dataset.likes || 0;
+    const dislikes = item.dataset.dislikes || 0;
     const rate = item.dataset.rate || 0;
+    const goodLikes = parseInt(item.dataset.likes) || 0;
+    const badLikes = parseInt(item.dataset.dislikes) || 0;
+    
+
+
 
     document.getElementById('modalImage').src = img;
     document.getElementById('modalTitle').textContent = title;
     document.getElementById('modalDescription').textContent = description;
     document.getElementById('modalPrice').textContent = price;
     document.getElementById('likeCount').textContent = likes;
+    document.getElementById('goodLikeCount').textContent = goodLikes;
+    document.getElementById('badLikeCount').textContent = badLikes;
+    document.getElementById('dislikeCount').textContent = dislikes;
+    document.getElementById('goodLikeCount').textContent = goodLikes;
+    document.getElementById('badLikeCount').textContent = badLikes;
+
 
     const index = title + price;
     modalEl.dataset.index = index;
 
     liked[index] = { count: parseInt(likes), done: false };
+    disliked[index] = { count: parseInt(dislikes), done: false };
+    liked[index] = { count: goodLikes, done: false };
+    disliked[index] = { count: badLikes, done: false };
     productRated[index] = parseInt(rate);
     if (!(index in userRated)) userRated[index] = 0;
 
@@ -272,12 +290,25 @@ function renderProductStars(index) {
         star.style.marginLeft = '2px';
         starsContainer.appendChild(star);
     }
+    document.getElementById('rateValue').textContent = `${parseFloat(rating).toFixed(1)} از 5`;
+
 }
 
 // تابع برای نمایش ستاره‌ها برای امتیاز شما
 function renderUserStars(index) {
     starsUser.innerHTML = '';
     const userRating = userRated[index] || 0;
+    const rateTextEl = document.getElementById('userRateValue');
+    rateTextEl.textContent = `${userRating} از 5`;
+
+    if (userRating <= 2) {
+        rateTextEl.style.color = 'red';
+    } else if (userRating === 3) {
+        rateTextEl.style.color = '#ffc107'; // زرد
+    } else if (userRating >= 4) {
+        rateTextEl.style.color = 'limegreen'; // سبز
+    }
+
 
     for (let i = 1; i <= 5; i++) {
         const star = document.createElement('i');
@@ -310,6 +341,8 @@ function renderUserStars(index) {
 
         starsUser.appendChild(star);
     }
+    document.getElementById('userRateValue').textContent = `${userRating} از 5`;
+
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -320,3 +353,68 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
   
+
+
+// دکمه لایک
+likeBtn.onclick = () => {
+  const index = modalEl.dataset.index;
+
+  // اگه قبلاً لایک داده بود، حذفش می‌کنه
+  if (liked[index].done) {
+      liked[index].count -= 1;
+      liked[index].done = false;
+      document.getElementById('likeCount').textContent = liked[index].count;
+      showMessage('❌ لایک شما حذف شد.', 'danger');
+  } else {
+      liked[index].count += 1;
+      liked[index].done = true;
+      document.getElementById('likeCount').textContent = liked[index].count;
+      showMessage('❤️ لایک شما ثبت شد!', 'success');
+  }
+
+  if (disliked[index].done) {
+    disliked[index].count -= 1;
+    disliked[index].done = false;
+    document.getElementById('dislikeCount').textContent = disliked[index].count;
+}
+document.getElementById('goodLikeCount').textContent = liked[index].count;
+
+};
+
+
+
+// دکمه دیسلایک
+const dislikeBtn = document.getElementById('dislikeBtn');
+
+dislikeBtn.onclick = () => {
+    const index = modalEl.dataset.index;
+
+    if (disliked[index].done) {
+        disliked[index].count -= 1;
+        disliked[index].done = false;
+        document.getElementById('dislikeCount').textContent = disliked[index].count;
+        showMessage('❌ دیسلایک شما حذف شد.', 'warning');
+    } else {
+        disliked[index].count += 1;
+        disliked[index].done = true;
+        document.getElementById('dislikeCount').textContent = disliked[index].count;
+        showMessage('👎 دیسلایک شما ثبت شد.', 'info');
+    }
+
+    if (liked[index].done) {
+      liked[index].count -= 1;
+      liked[index].done = false;
+      document.getElementById('likeCount').textContent = liked[index].count;
+  }
+  document.getElementById('badLikeCount').textContent = disliked[index].count;
+
+};
+
+
+// دکمه ثبت سفارش
+const orderBtn = document.getElementById('orderBtn');
+orderBtn.onclick = () => {
+    const title = document.getElementById('modalTitle').textContent;
+    showMessage(`📦 سفارش "${title}" ثبت شد!`, 'success');
+};
+

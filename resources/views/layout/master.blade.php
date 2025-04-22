@@ -4,6 +4,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>منوی لارانا رامِن</title>
+        <link rel="icon" href="/assets/img/logo.ico">
         <link
         href="https://fonts.googleapis.com/css2?family=Vazir:wght@400;500;600&display=swap"
         rel="stylesheet"/>
@@ -63,7 +64,7 @@
                     @endforeach               
                     </ul>
                 </div>
-                <a href="#" class="nav-link active">
+                <a href="/" class="nav-link active">
                     <i class="fas fa-home glow_icon"></i>خانه</a>
                 <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#aboutModal">
                     <i class="fas fa-info-circle glow_icon"></i> درباره ما

@@ -19,15 +19,14 @@ return new class extends Migration
             $table->text('content');
             $table->integer('price');
             $table->integer('discount_price')->nullable();
-            $table->float('rate', 3, 1)->default(0.0);
-            $table->integer('total_likes');
+            $table->float('rate', 3,1)->default(0.0);
             $table->integer('total_good_likes');
             $table->integer('total_bad_likes');
             $table->string('image_url')->nullable();
             $table->timestamps();
+
         });
     }
-
     /**
      * Reverse the migrations.
      */
