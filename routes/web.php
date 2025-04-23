@@ -21,3 +21,4 @@ Route::get('/',[\App\Http\Controllers\MainController::class,'index']);
 
 Route::post('/product/like', [\App\Http\Controllers\MainController::class, 'like']);
 Route::post('/product/dislike', [\App\Http\Controllers\MainController::class, 'dislike']);
+Route::post('/product/rate', [\App\Http\Controllers\MainController::class, 'rate']);

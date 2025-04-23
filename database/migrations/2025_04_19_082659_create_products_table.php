@@ -20,6 +20,8 @@ return new class extends Migration
             $table->integer('price');
             $table->integer('discount_price')->nullable();
             $table->float('rate', 3,1)->default(0.0);
+            $table->integer('rate_total')->default(0);
+            $table->integer('rate_count')->default(0);
             $table->integer('total_good_likes');
             $table->integer('total_bad_likes');
             $table->string('image_url')->nullable();

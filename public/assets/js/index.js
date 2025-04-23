@@ -204,6 +204,8 @@ $(document).ready(function () {
 
 
 
+
+
 //بخش مدا
 let liked = {};
 let disliked = {};
@@ -267,8 +269,6 @@ function openModalWithItem(item) {
   modal.show();
 }
 
-
-
 // تابع برای نمایش ستاره‌ها برای محصول
 function renderProductStars(index) {
     starsContainer.innerHTML = '';
@@ -291,7 +291,6 @@ function renderProductStars(index) {
         starsContainer.appendChild(star);
     }
     document.getElementById('rateValue').textContent = `${parseFloat(rating).toFixed(1)} از 5`;
-
 }
 
 // تابع برای نمایش ستاره‌ها برای امتیاز شما
@@ -308,7 +307,6 @@ function renderUserStars(index) {
     } else if (userRating >= 4) {
         rateTextEl.style.color = 'limegreen'; // سبز
     }
-
 
     for (let i = 1; i <= 5; i++) {
         const star = document.createElement('i');
@@ -342,99 +340,26 @@ function renderUserStars(index) {
         starsUser.appendChild(star);
     }
     document.getElementById('userRateValue').textContent = `${userRating} از 5`;
-
 }
 
+// بارگذاری امتیاز ذخیره‌شده از localStorage بعد از رفرش صفحه
 document.addEventListener('DOMContentLoaded', () => {
+    const productId = modalEl.dataset.productId;
+    const rateKey = `rated_${productId}`;
+    const userRate = localStorage.getItem(rateKey);
+
+    if (userRate) {
+        userRated[productId] = parseInt(userRate); // بارگذاری امتیاز ذخیره‌شده
+        renderUserStars(productId); // بازنشانی نمایش ستاره‌ها برای کاربر
+    }
+
+    // بقیه کدهای مربوط به رویدادهای دیگر
     document.querySelectorAll('.card, .drink-item').forEach(item => {
         item.addEventListener('click', () => {
             openModalWithItem(item);
         });
     });
 });
-  
-
-
-// دکمه لایک
-likeBtn.onclick = () => {
-  const index = modalEl.dataset.index;
-  const productId = modalEl.dataset.productId;
-
-  const likeKey = `liked_${productId}`;
-  const dislikeKey = `disliked_${productId}`;
-  const isLiked = localStorage.getItem(likeKey);
-
-  const action = isLiked ? 'unlike' : 'like';
-
-  $.post('/product/like', {
-      product_id: productId,
-      action: action,
-      _token: $('meta[name="csrf-token"]').attr('content')
-  }, function (data) {
-      updateCounts(data);
-
-      if (isLiked) {
-          liked[index].count -= 1;
-          liked[index].done = false;
-          localStorage.removeItem(likeKey);
-          showMessage('❌ لایک شما حذف شد.', 'danger');
-      } else {
-          liked[index].count += 1;
-          liked[index].done = true;
-          disliked[index].done = false;
-          localStorage.setItem(likeKey, true);
-          localStorage.removeItem(dislikeKey);
-          showMessage('❤️ لایک شما ثبت شد!', 'success');
-      }
-
-      document.getElementById('likeCount').textContent = data.total_good_likes;
-      document.getElementById('goodLikeCount').textContent = data.total_good_likes;
-      document.getElementById('dislikeCount').textContent = data.total_bad_likes;
-      document.getElementById('badLikeCount').textContent = data.total_bad_likes;
-  });
-};
-
-
-
-// دکمه دیسلایک
-dislikeBtn.onclick = () => {
-  const index = modalEl.dataset.index;
-  const productId = modalEl.dataset.productId;
-
-  const dislikeKey = `disliked_${productId}`;
-  const likeKey = `liked_${productId}`;
-  const isDisliked = localStorage.getItem(dislikeKey);
-
-  const action = isDisliked ? 'undislike' : 'dislike';
-
-  $.post('/product/dislike', {
-      product_id: productId,
-      action: action,
-      _token: $('meta[name="csrf-token"]').attr('content')
-  }, function (data) {
-      updateCounts(data);
-
-      if (isDisliked) {
-          disliked[index].count -= 1;
-          disliked[index].done = false;
-          localStorage.removeItem(dislikeKey);
-          showMessage('❌ دیسلایک شما حذف شد.', 'warning');
-      } else {
-          disliked[index].count += 1;
-          disliked[index].done = true;
-          liked[index].done = false;
-          localStorage.setItem(dislikeKey, true);
-          localStorage.removeItem(likeKey);
-          showMessage('💔 دیسلایک شما ثبت شد.', 'info');
-      }
-
-      document.getElementById('dislikeCount').textContent = data.total_bad_likes;
-      document.getElementById('badLikeCount').textContent = data.total_bad_likes;
-      document.getElementById('likeCount').textContent = data.total_good_likes;
-      document.getElementById('goodLikeCount').textContent = data.total_good_likes;
-  });
-};
-
 
 
 

@@ -40,7 +40,7 @@ class MainController extends Controller
             $product->decrement('total_good_likes');
         }
 
-        $product->refresh(); // <-- این مهمه
+        $product->refresh();
 
         return response()->json([
             'total_good_likes' => $product->total_good_likes,
@@ -77,13 +77,47 @@ class MainController extends Controller
             $product->decrement('total_bad_likes');
         }
 
-        $product->refresh(); // <-- این مهمه
+        $product->refresh(); 
 
         return response()->json([
             'total_good_likes' => $product->total_good_likes,
             'total_bad_likes' => $product->total_bad_likes,
         ]);
     }
+
+    
+
+    public function rate(Request $request)
+    {
+        $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'rate' => 'required|integer|min:1|max:5',
+        ]);
+        
+        $product = Product::findOrFail($request->product_id);
+        
+        // به‌روز کردن مجموع امتیازها و تعداد امتیازها
+        $product->rate_total += $request->rate;
+        $product->rate_count += 1;
+        
+        // محاسبه میانگین امتیاز
+        $averageRate = round($product->rate_total / $product->rate_count, 1);
+        
+        // اطمینان از اینکه میانگین بین 1 و 5 باشه
+        $averageRate = max(1, min($averageRate, 5));
+        
+        // ذخیره میانگین جدید در دیتابیس
+        $product->rate = $averageRate;
+    
+        $product->save();
+        
+        return response()->json([
+            'success' => true,
+            'new_average_rate' => $averageRate,
+            'rate_count' => $product->rate_count,
+        ]);
+    }
+            
 
     public function index()
     {

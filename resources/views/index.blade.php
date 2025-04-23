@@ -17,41 +17,36 @@
     @foreach($foodCategories as $category)
     <!--hr-->
     <div class="sharp-hr-container mt-5" id="category-{{ $category->id }}">
-        <hr class="sharp-hr" />
-        <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
-        <hr class="sharp-hr" />
+    <hr class="sharp-hr" />
+    <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
+    <hr class="sharp-hr" />
     </div>
 
     <!-- food section-->
     <div class="owl-carousel owl-theme carousel-category" id="owl-carousel1-{{ $category->id }}">
-        @foreach($category->get_product->chunk(2) as $chunk)
-            <div class="item pt-4">
-                <div class="row g-4 h-100">
-                    @foreach($chunk as $product)
-                        <div class="col-lg-12 col-md-6" style="cursor: pointer">
-                            <div class="card h-100"
-                                data-id="{{ $product->id }}"
-                                data-title="{{ $product->title }}"
-                                data-description="{{ $product->description }}"
-                                data-price="{{ number_format($product->price) }} تومان"
-                                data-image="{{ $product->image_url ?? '/assets/img/default.png' }}"
-                                data-likes="{{ $product->total_good_likes }}"
-                                data-dislikes="{{ $product->total_bad_likes }}"
-                                data-good-likes="{{ $product->total_good_likes }}"
-                                data-bad-likes="{{ $product->total_bad_likes }}"
-                                data-rate="{{ $product->rate }}">
-                                <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
-                                <h3>{{ $product->title }}</h3>
-                                <p>{{ $product->description }}</p>
-                                <div class="price">{{ number_format($product->price) }} تومان</div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        @endforeach
+    @foreach($category->get_product->chunk(2) as $chunk)
+    <div class="item pt-4">
+      <div class="row g-4 h-100">
+      @foreach($chunk as $product)
+      <div class="col-lg-12 col-md-6" style="cursor: pointer">
+      <div class="card h-100" data-id="{{ $product->id }}" data-title="{{ $product->title }}"
+      data-description="{{ $product->description }}" data-price="{{ number_format($product->price) }} تومان"
+      data-image="{{ $product->image_url ?? '/assets/img/default.png' }}"
+      data-likes="{{ $product->total_good_likes }}" data-dislikes="{{ $product->total_bad_likes }}"
+      data-good-likes="{{ $product->total_good_likes }}" data-bad-likes="{{ $product->total_bad_likes }}"
+      data-rate="{{ $product->rate }}">
+      <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
+      <h3>{{ $product->title }}</h3>
+      <p>{{ $product->description }}</p>
+      <div class="price">{{ number_format($product->price) }} تومان</div>
+      </div>
+      </div>
+    @endforeach
+      </div>
     </div>
-@endforeach
+  @endforeach
+    </div>
+  @endforeach
 
 
 
@@ -62,29 +57,28 @@
     @foreach($drinkCategories as $category)
     <!-- hr -->
     <div class="sharp-hr-container mt-5" id="category-{{ $category->id }}">
-      <hr class="sharp-hr" />
-      <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
-      <hr class="sharp-hr" />
+    <hr class="sharp-hr" />
+    <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
+    <hr class="sharp-hr" />
     </div>
-  
+
     <!-- drink section -->
     <div class="beverage-bar owl-carousel owl-theme beverage-carousel" id="owl-carousel2-{{ $category->id }}">
-      @foreach($category->get_product as $product)
-        <div class="drink-item item" style="cursor: pointer" data-title="{{ $product->title }}"
-          data-id="{{ $product->id }}"
-          data-description="{{ $product->description }}" data-price="{{ number_format($product->price) }} تومان"
-          data-image="{{ $product->image_url ?? '/assets/img/default.png' }}" data-likes="{{ $product->total_good_likes }}"
-          data-rate="{{ $product->rate }}" data-good-likes="{{ $product->total_good_likes }}"
-          data-bad-likes="{{ $product->total_bad_likes }}" data-dislikes="{{ $product->total_bad_likes }}"
-          onclick="openModalWithItem(this)">
-          <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
-          <h4>{{ $product->title }}</h4>
-          <p class="price">{{ number_format($product->price) }} تومان</p>
-        </div>
-      @endforeach
+    @foreach($category->get_product as $product)
+    <div class="drink-item item" style="cursor: pointer" data-title="{{ $product->title }}" data-id="{{ $product->id }}"
+      data-description="{{ $product->description }}" data-price="{{ number_format($product->price) }} تومان"
+      data-image="{{ $product->image_url ?? '/assets/img/default.png' }}" data-likes="{{ $product->total_good_likes }}"
+      data-rate="{{ $product->rate }}" data-good-likes="{{ $product->total_good_likes }}"
+      data-bad-likes="{{ $product->total_bad_likes }}" data-dislikes="{{ $product->total_bad_likes }}"
+      onclick="openModalWithItem(this)">
+      <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
+      <h4>{{ $product->title }}</h4>
+      <p class="price">{{ number_format($product->price) }} تومان</p>
     </div>
   @endforeach
-  
+    </div>
+  @endforeach
+
 
 
   </div>
@@ -93,7 +87,8 @@
 
   <!-- Modal for Product Details -->
   <!-- HTML برای مدال -->
-  <div class="modal fade" id="productModal" data-product-id="1" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+  <div class="modal fade" id="productModal" data-product-id="1" tabindex="-1" aria-labelledby="productModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content bg-dark text-white rounded-4 p-3">
       <div class="modal-header border-0">
@@ -125,34 +120,39 @@
         <button class="btn btn-outline-danger me-2" id="dislikeBtn">
           💔 دیسلایک <span id="dislikeCount"></span>
         </button>
+        </div>
 
 
         <div class="mt-3 d-flex" id="likeDetails">
-          <p class="ms-3">👍 لایک خوب: <span id="goodLikeCount"></span></p>
-          <p>👎 لایک بد: <span id="badLikeCount"></span></p>
+        <p class="ms-3">👍 لایک خوب: <span id="goodLikeCount"></span></p>
+        <p>👎 لایک بد: <span id="badLikeCount"></span></p>
         </div>
-
 
         <div id="ratingSection" class="d-flex mt-3">
-          <span>⭐ امتیاز کل:</span>
-          <span id="rateValue" class="ms-2 me-2 text-warning fw-bold"></span>
-          <div id="stars" class="d-inline-block ms-2" style="direction: ltr"></div>
+        <span>⭐ امتیاز کل:</span>
+        <span id="rateValue" class="ms-2 me-2 text-warning fw-bold"></span>
+        <div id="stars" class="d-inline-block ms-2" style="direction: ltr"></div>
         </div>
 
-        <div id="yourRatingSection" class="d-flex mt-3">
-          <span>⭐ امتیاز شما:</span>
-          <span id="userRateValue" class="ms-2 me-2 fw-bold"></span>
-          <div id="starsUser" class="d-inline-block ms-2"></div>
+        <div id="yourRatingSection" class="d-flex mt-3 align-items-center">
+        <span>⭐ امتیاز شما:</span>
+        <span id="userRateValue" class="ms-2 me-2 fw-bold"></span>
+        <div id="starsUser" class="d-inline-block ms-2"></div>
         </div>
+
+        <div class="mt-3">
+          <button id="submitRatingBtn" class="btn btn-sm price ms-3">ثبت امتیاز</button>
+        </div>
+  
 
         <div class="mt-4">
-          <button class="btn price" id="orderBtn">📦 ثبت سفارش</button>
-        </div>
+        <button class="btn price" id="orderBtn">📦 ثبت سفارش</button>
         </div>
       </div>
       </div>
     </div>
     </div>
+  </div>
   </div>
 
 
@@ -264,74 +264,126 @@
 
 @section('scripts')
 
-<script>
+  <script>
 
-  
-function updateCounts(data) {
-    $('#likeCount').text(data.total_good_likes);
-    $('#dislikeCount').text(data.total_bad_likes);
-}
 
-likeBtn.onclick = () => {
+    likeBtn.onclick = () => {
     const productId = modalEl.dataset.productId;
-
     const likeKey = `liked_${productId}`;
     const dislikeKey = `disliked_${productId}`;
     const isLiked = localStorage.getItem(likeKey);
-
     const action = isLiked ? 'unlike' : 'like';
 
-    $.post('/product/like', {
-        product_id: productId,
-        action: action,
-        _token: $('meta[name="csrf-token"]').attr('content')
-    }, function (data) {
-        if (isLiked) {
-            localStorage.removeItem(likeKey);
-            showMessage('❌ لایک حذف شد.', 'danger');
-        } else {
-            localStorage.setItem(likeKey, true);
-            localStorage.removeItem(dislikeKey);
-            showMessage('❤️ لایک ثبت شد!', 'success');
-        }
+    $.ajax({
+      url: '/product/like', // URL درخواست
+      method: 'POST', // نوع درخواست
+      data: {
+      product_id: productId,
+      action: action,
+      _token: $('meta[name="csrf-token"]').attr('content') // ارسال توکن CSRF
+      },
+      dataType: 'json', // نوع داده‌ای که از سرور انتظار داریم
+      success: function (data) {
+      if (isLiked) {
+        localStorage.removeItem(likeKey);
+        showMessage('❌ لایک حذف شد.', 'danger');
+      } else {
+        localStorage.setItem(likeKey, true);
+        localStorage.removeItem(dislikeKey);
+        showMessage('❤️ لایک ثبت شد!', 'success');
+      }
 
-        $('#likeCount').text(data.total_good_likes);
-        $('#goodLikeCount').text(data.total_good_likes);
-        $('#dislikeCount').text(data.total_bad_likes);
-        $('#badLikeCount').text(data.total_bad_likes);
+      // به‌روزرسانی تعداد لایک‌ها و دیسلایک‌ها در صفحه
+      $('#likeCount').text(data.total_good_likes);
+      $('#goodLikeCount').text(data.total_good_likes);
+      $('#dislikeCount').text(data.total_bad_likes);
+      $('#badLikeCount').text(data.total_bad_likes);
+      },
+      error: function () {
+      showMessage('❌ خطا در ارسال درخواست!', 'danger');
+      }
     });
-};
+    };
 
-dislikeBtn.onclick = () => {
+    dislikeBtn.onclick = () => {
     const productId = modalEl.dataset.productId;
-
     const dislikeKey = `disliked_${productId}`;
     const likeKey = `liked_${productId}`;
     const isDisliked = localStorage.getItem(dislikeKey);
-
     const action = isDisliked ? 'undislike' : 'dislike';
 
-    $.post('/product/dislike', {
-        product_id: productId,
-        action: action,
-        _token: $('meta[name="csrf-token"]').attr('content')
-    }, function (data) {
-        if (isDisliked) {
-            localStorage.removeItem(dislikeKey);
-            showMessage('❌ دیسلایک حذف شد.', 'warning');
-        } else {
-            localStorage.setItem(dislikeKey, true);
-            localStorage.removeItem(likeKey);
-            showMessage('💔 دیسلایک ثبت شد.', 'info');
-        }
+    $.ajax({
+      url: '/product/dislike', // URL درخواست
+      method: 'POST', // نوع درخواست
+      data: {
+      product_id: productId,
+      action: action,
+      _token: $('meta[name="csrf-token"]').attr('content') // ارسال توکن CSRF
+      },
+      dataType: 'json', // نوع داده‌ای که از سرور انتظار داریم
+      success: function (data) {
+      if (isDisliked) {
+        localStorage.removeItem(dislikeKey);
+        showMessage('❌ دیسلایک حذف شد.', 'warning');
+      } else {
+        localStorage.setItem(dislikeKey, true);
+        localStorage.removeItem(likeKey);
+        showMessage('💔 دیسلایک ثبت شد.', 'info');
+      }
 
-        $('#dislikeCount').text(data.total_bad_likes);
-        $('#badLikeCount').text(data.total_bad_likes);
-        $('#likeCount').text(data.total_good_likes);
-        $('#goodLikeCount').text(data.total_good_likes);
+      // به‌روزرسانی تعداد لایک‌ها و دیسلایک‌ها در صفحه
+      $('#dislikeCount').text(data.total_bad_likes);
+      $('#badLikeCount').text(data.total_bad_likes);
+      $('#likeCount').text(data.total_good_likes);
+      $('#goodLikeCount').text(data.total_good_likes);
+      },
+      error: function () {
+      showMessage('❌ خطا در ارسال درخواست!', 'danger');
+      }
     });
-};
+    };
 
-</script>
-  
+
+
+
+
+    document.getElementById('submitRatingBtn').addEventListener('click', function () {
+    const productId = modalEl.dataset.productId;
+    const rateKey = `rated_${productId}`;
+    const userRate = parseInt(document.getElementById('userRateValue').textContent);
+
+    // بررسی: آیا کاربر قبلاً رأی داده؟
+    // if (localStorage.getItem(rateKey)) {
+    //     showMessage('شما قبلاً امتیاز داده‌اید.', 'warning');
+    //     return;
+    // }
+
+    $.ajax({
+      url: '/product/rate',
+      method: 'POST',
+      data: {
+      product_id: productId,
+      rate: userRate,
+      _token: $('meta[name="csrf-token"]').attr('content')
+      },
+      success: function (data) {
+      showMessage('✅ امتیاز شما ثبت شد.', 'success');
+
+      // ثبت در localStorage
+      localStorage.setItem(rateKey, true);
+
+      // به‌روزرسانی نمایش میانگین امتیاز
+      document.getElementById('rateValue').textContent = data.new_average_rate;
+
+      // اختیاری: نمایش امتیاز شما (اگه کاربر بتونه ببینه)
+      // document.getElementById('userRateValue').textContent = userRate;
+      },
+      error: function () {
+      showMessage('❌ خطا در ثبت امتیاز.', 'danger');
+      }
+    });
+    });
+
+  </script>
+
 @endsection
