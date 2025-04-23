@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Product;
+use App\Models\ProductLike;
 use Illuminate\Http\Request;
 
 class MainController extends Controller
@@ -10,6 +12,79 @@ class MainController extends Controller
     /**
      * Display a listing of the resource.
      */
+
+    public function like(Request $request)
+    {
+        $product = Product::findOrFail($request->product_id);
+        $ip = $request->ip();
+
+        $existing = ProductLike::where('product_id', $product->id)->where('ip', $ip)->first();
+
+        if ($request->action === 'like') {
+            if (!$existing) {
+                ProductLike::create([
+                    'product_id' => $product->id,
+                    'ip' => $ip,
+                    'type' => 'like',
+                ]);
+                $product->increment('total_good_likes');
+            } elseif ($existing->type === 'dislike') {
+                $existing->update(['type' => 'like']);
+                $product->increment('total_good_likes');
+                $product->decrement('total_bad_likes');
+            }
+        }
+
+        if ($request->action === 'unlike' && $existing && $existing->type === 'like') {
+            $existing->delete();
+            $product->decrement('total_good_likes');
+        }
+
+        $product->refresh(); // <-- این مهمه
+
+        return response()->json([
+            'total_good_likes' => $product->total_good_likes,
+            'total_bad_likes' => $product->total_bad_likes,
+        ]);
+    }
+
+
+
+    public function dislike(Request $request)
+    {
+        $product = Product::findOrFail($request->product_id);
+        $ip = $request->ip();
+
+        $existing = ProductLike::where('product_id', $product->id)->where('ip', $ip)->first();
+
+        if ($request->action === 'dislike') {
+            if (!$existing) {
+                ProductLike::create([
+                    'product_id' => $product->id,
+                    'ip' => $ip,
+                    'type' => 'dislike',
+                ]);
+                $product->increment('total_bad_likes');
+            } elseif ($existing->type === 'like') {
+                $existing->update(['type' => 'dislike']);
+                $product->increment('total_bad_likes');
+                $product->decrement('total_good_likes');
+            }
+        }
+
+        if ($request->action === 'undislike' && $existing && $existing->type === 'dislike') {
+            $existing->delete();
+            $product->decrement('total_bad_likes');
+        }
+
+        $product->refresh(); // <-- این مهمه
+
+        return response()->json([
+            'total_good_likes' => $product->total_good_likes,
+            'total_bad_likes' => $product->total_bad_likes,
+        ]);
+    }
+
     public function index()
     {
 
@@ -17,7 +92,7 @@ class MainController extends Controller
 
         $foodCategories = Category::where('type', 'food')->with('get_product')->get();
         $drinkCategories = Category::where('type', 'drink')->with('get_product')->get();
-    
+
         return view('index', [
             'foodCategories' => $foodCategories,
             'drinkCategories' => $drinkCategories,

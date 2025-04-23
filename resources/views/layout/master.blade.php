@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>منوی لارانا رامِن</title>
         <link rel="icon" href="/assets/img/logo.ico">
         <link
@@ -18,6 +19,12 @@
         <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"/>
+        {{-- <link
+        rel="stylesheet"
+        href="/public/assets/css/owl.carousel.min.css"/>
+        <link
+        rel="stylesheet"
+        href="/public/assets/css/owl.theme.default.min.css"/> --}}
         <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"/>

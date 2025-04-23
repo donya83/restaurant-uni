@@ -225,7 +225,6 @@ function showMessage(message, type = 'info') {
     messageToast.show();
 }
 
-// تابع برای باز کردن مدال
 function openModalWithItem(item) {
   const img = item.dataset.image;
   const title = item.dataset.title;
@@ -233,13 +232,12 @@ function openModalWithItem(item) {
   const price = item.dataset.price;
   const likes = item.dataset.likes || 0;
   const dislikes = item.dataset.dislikes || 0;
-  
-  // اینجا را تغییر دادیم تا مطمئن شویم که rate از data-rate خوانده می‌شود
-  const rate = parseFloat(item.dataset.rate) || 0;  // اطمینان از این که مقدار rate به صورت عدد اعشاری باشد
+  const rate = parseFloat(item.dataset.rate) || 0;
+  const goodLikes = parseInt(item.dataset.goodLikes) || 0;
+  const badLikes = parseInt(item.dataset.badLikes) || 0;
+  const productId = item.dataset.id;
 
-  const goodLikes = parseInt(item.dataset.likes) || 0;
-  const badLikes = parseInt(item.dataset.dislikes) || 0;
-
+  // نمایش در مدال
   document.getElementById('modalImage').src = img;
   document.getElementById('modalTitle').textContent = title;
   document.getElementById('modalDescription').textContent = description;
@@ -248,18 +246,18 @@ function openModalWithItem(item) {
   document.getElementById('goodLikeCount').textContent = goodLikes;
   document.getElementById('badLikeCount').textContent = badLikes;
   document.getElementById('dislikeCount').textContent = dislikes;
-
-  // اینجا هم مقدار rate به صورت اعشاری نمایش داده می‌شود
   document.getElementById('rateValue').textContent = `${rate.toFixed(1)} از 5`;
 
-  const index = title + price;
-  modalEl.dataset.index = index;
+  // ذخیره آی‌دی برای استفاده در درخواست Ajax
+  modalEl.dataset.index = productId;
+  modalEl.dataset.productId = productId;
 
-  liked[index] = { count: parseInt(likes), done: false };
-  disliked[index] = { count: parseInt(dislikes), done: false };
+  // استفاده از productId به عنوان index یکتا
+  const index = productId;
+
   liked[index] = { count: goodLikes, done: false };
   disliked[index] = { count: badLikes, done: false };
-  productRated[index] = rate;  // مقدار rate به صورت اعشاری ذخیره می‌شود
+  productRated[index] = rate;
   if (!(index in userRated)) userRated[index] = 0;
 
   renderProductStars(index);
@@ -360,60 +358,81 @@ document.addEventListener('DOMContentLoaded', () => {
 // دکمه لایک
 likeBtn.onclick = () => {
   const index = modalEl.dataset.index;
+  const productId = modalEl.dataset.productId;
 
-  // اگه قبلاً لایک داده بود، حذفش می‌کنه
-  if (liked[index].done) {
-      liked[index].count -= 1;
-      liked[index].done = false;
-      document.getElementById('likeCount').textContent = liked[index].count;
-      document.getElementById('goodLikeCount').textContent = liked[index].count;
-      showMessage('❌ لایک شما حذف شد.', 'danger');
-  } else {
-      liked[index].count += 1;
-      liked[index].done = true;
-      document.getElementById('likeCount').textContent = liked[index].count;
-      document.getElementById('goodLikeCount').textContent = liked[index].count;
-      showMessage('❤️ لایک شما ثبت شد!', 'success');
-  }
+  const likeKey = `liked_${productId}`;
+  const dislikeKey = `disliked_${productId}`;
+  const isLiked = localStorage.getItem(likeKey);
 
-  if (disliked[index].done) {
-    disliked[index].count -= 1;
-    disliked[index].done = false;
-    document.getElementById('dislikeCount').textContent = disliked[index].count;
-    document.getElementById('badLikeCount').textContent = disliked[index].count;
-}
+  const action = isLiked ? 'unlike' : 'like';
 
+  $.post('/product/like', {
+      product_id: productId,
+      action: action,
+      _token: $('meta[name="csrf-token"]').attr('content')
+  }, function (data) {
+      updateCounts(data);
+
+      if (isLiked) {
+          liked[index].count -= 1;
+          liked[index].done = false;
+          localStorage.removeItem(likeKey);
+          showMessage('❌ لایک شما حذف شد.', 'danger');
+      } else {
+          liked[index].count += 1;
+          liked[index].done = true;
+          disliked[index].done = false;
+          localStorage.setItem(likeKey, true);
+          localStorage.removeItem(dislikeKey);
+          showMessage('❤️ لایک شما ثبت شد!', 'success');
+      }
+
+      document.getElementById('likeCount').textContent = data.total_good_likes;
+      document.getElementById('goodLikeCount').textContent = data.total_good_likes;
+      document.getElementById('dislikeCount').textContent = data.total_bad_likes;
+      document.getElementById('badLikeCount').textContent = data.total_bad_likes;
+  });
 };
 
 
 
 // دکمه دیسلایک
-const dislikeBtn = document.getElementById('dislikeBtn');
-
 dislikeBtn.onclick = () => {
-    const index = modalEl.dataset.index;
+  const index = modalEl.dataset.index;
+  const productId = modalEl.dataset.productId;
 
-    if (disliked[index].done) {
-        disliked[index].count -= 1;
-        disliked[index].done = false;
-        document.getElementById('dislikeCount').textContent = disliked[index].count;
-        document.getElementById('badLikeCount').textContent = disliked[index].count;
-        showMessage('❌ دیسلایک شما حذف شد.', 'warning');
-    } else {
-        disliked[index].count += 1;
-        disliked[index].done = true;
-        document.getElementById('dislikeCount').textContent = disliked[index].count;
-        document.getElementById('badLikeCount').textContent = disliked[index].count;
-        showMessage('💔 دیسلایک شما ثبت شد.', 'info');
-    }
+  const dislikeKey = `disliked_${productId}`;
+  const likeKey = `liked_${productId}`;
+  const isDisliked = localStorage.getItem(dislikeKey);
 
-    if (liked[index].done) {
-      liked[index].count -= 1;
-      liked[index].done = false;
-      document.getElementById('likeCount').textContent = liked[index].count;
-      document.getElementById('goodLikeCount').textContent = liked[index].count;
-  }
+  const action = isDisliked ? 'undislike' : 'dislike';
 
+  $.post('/product/dislike', {
+      product_id: productId,
+      action: action,
+      _token: $('meta[name="csrf-token"]').attr('content')
+  }, function (data) {
+      updateCounts(data);
+
+      if (isDisliked) {
+          disliked[index].count -= 1;
+          disliked[index].done = false;
+          localStorage.removeItem(dislikeKey);
+          showMessage('❌ دیسلایک شما حذف شد.', 'warning');
+      } else {
+          disliked[index].count += 1;
+          disliked[index].done = true;
+          liked[index].done = false;
+          localStorage.setItem(dislikeKey, true);
+          localStorage.removeItem(likeKey);
+          showMessage('💔 دیسلایک شما ثبت شد.', 'info');
+      }
+
+      document.getElementById('dislikeCount').textContent = data.total_bad_likes;
+      document.getElementById('badLikeCount').textContent = data.total_bad_likes;
+      document.getElementById('likeCount').textContent = data.total_good_likes;
+      document.getElementById('goodLikeCount').textContent = data.total_good_likes;
+  });
 };
 
 

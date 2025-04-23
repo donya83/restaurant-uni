@@ -17,35 +17,41 @@
     @foreach($foodCategories as $category)
     <!--hr-->
     <div class="sharp-hr-container mt-5" id="category-{{ $category->id }}">
-    <hr class="sharp-hr" />
-    <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
-    <hr class="sharp-hr" />
+        <hr class="sharp-hr" />
+        <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
+        <hr class="sharp-hr" />
     </div>
+
     <!-- food section-->
     <div class="owl-carousel owl-theme carousel-category" id="owl-carousel1-{{ $category->id }}">
-    @foreach($category->get_product->chunk(2) as $chunk)
-    <div class="item pt-4">
-      <div class="row g-4 h-100">
-      @foreach($chunk as $product)
-      <div class="col-lg-12 col-md-6" style="cursor: pointer">
-      <div class="card h-100" data-title="{{ $product->title }}" data-description="{{ $product->description }}"
-      data-price="{{ number_format($product->price) }} تومان"
-      data-image="{{ $product->image_url ?? '/assets/img/default.png' }}"
-      data-likes="{{ $product->total_good_likes }}" data-rate="{{ $product->rate }}"
-      data-good-likes="{{ $product->total_good_likes }}" data-bad-likes="{{ $product->total_bad_likes }}"
-      data-dislikes="{{ $product->total_bad_likes }}">
-      <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
-      <h3>{{ $product->title }}</h3>
-      <p>{{ $product->description }}</p>
-      <div class="price">{{ number_format($product->price) }} تومان</div>
-      </div>
-      </div>
-    @endforeach
-      </div>
+        @foreach($category->get_product->chunk(2) as $chunk)
+            <div class="item pt-4">
+                <div class="row g-4 h-100">
+                    @foreach($chunk as $product)
+                        <div class="col-lg-12 col-md-6" style="cursor: pointer">
+                            <div class="card h-100"
+                                data-id="{{ $product->id }}"
+                                data-title="{{ $product->title }}"
+                                data-description="{{ $product->description }}"
+                                data-price="{{ number_format($product->price) }} تومان"
+                                data-image="{{ $product->image_url ?? '/assets/img/default.png' }}"
+                                data-likes="{{ $product->total_good_likes }}"
+                                data-dislikes="{{ $product->total_bad_likes }}"
+                                data-good-likes="{{ $product->total_good_likes }}"
+                                data-bad-likes="{{ $product->total_bad_likes }}"
+                                data-rate="{{ $product->rate }}">
+                                <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
+                                <h3>{{ $product->title }}</h3>
+                                <p>{{ $product->description }}</p>
+                                <div class="price">{{ number_format($product->price) }} تومان</div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endforeach
     </div>
-  @endforeach
-    </div>
-  @endforeach
+@endforeach
 
 
 
@@ -54,28 +60,31 @@
     <h2 class="section-title">🥤 نوشیدنی‌ها</h2>
 
     @foreach($drinkCategories as $category)
-    <!--hr-->
+    <!-- hr -->
     <div class="sharp-hr-container mt-5" id="category-{{ $category->id }}">
-    <hr class="sharp-hr" />
-    <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
-    <hr class="sharp-hr" />
+      <hr class="sharp-hr" />
+      <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
+      <hr class="sharp-hr" />
     </div>
-
+  
+    <!-- drink section -->
     <div class="beverage-bar owl-carousel owl-theme beverage-carousel" id="owl-carousel2-{{ $category->id }}">
-    @foreach($category->get_product as $product)
-    <div class="drink-item item" style="cursor: pointer" data-title="{{ $product->title }}"
-      data-description="{{ $product->description }}" data-price="{{ number_format($product->price) }} تومان"
-      data-image="{{ $product->image_url ?? '/assets/img/default.png' }}" data-likes="{{ $product->total_good_likes}}"
-      data-rate="{{ $product->rate }}" data-good-likes="{{ $product->total_good_likes }}"
-      data-bad-likes="{{ $product->total_bad_likes }}" data-dislikes="{{ $product->total_bad_likes }}">
-      <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
-      <h4>{{ $product->title }}</h4>
-      <p class="price">{{ number_format($product->price) }} تومان</p>
+      @foreach($category->get_product as $product)
+        <div class="drink-item item" style="cursor: pointer" data-title="{{ $product->title }}"
+          data-id="{{ $product->id }}"
+          data-description="{{ $product->description }}" data-price="{{ number_format($product->price) }} تومان"
+          data-image="{{ $product->image_url ?? '/assets/img/default.png' }}" data-likes="{{ $product->total_good_likes }}"
+          data-rate="{{ $product->rate }}" data-good-likes="{{ $product->total_good_likes }}"
+          data-bad-likes="{{ $product->total_bad_likes }}" data-dislikes="{{ $product->total_bad_likes }}"
+          onclick="openModalWithItem(this)">
+          <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
+          <h4>{{ $product->title }}</h4>
+          <p class="price">{{ number_format($product->price) }} تومان</p>
+        </div>
+      @endforeach
     </div>
   @endforeach
-    </div>
-  @endforeach
-
+  
 
 
   </div>
@@ -84,7 +93,7 @@
 
   <!-- Modal for Product Details -->
   <!-- HTML برای مدال -->
-  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+  <div class="modal fade" id="productModal" data-product-id="1" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content bg-dark text-white rounded-4 p-3">
       <div class="modal-header border-0">
@@ -145,7 +154,6 @@
     </div>
     </div>
   </div>
-
 
 
 
@@ -256,8 +264,74 @@
 
 @section('scripts')
 
-  <script>
+<script>
 
-  </script>
+  
+function updateCounts(data) {
+    $('#likeCount').text(data.total_good_likes);
+    $('#dislikeCount').text(data.total_bad_likes);
+}
 
+likeBtn.onclick = () => {
+    const productId = modalEl.dataset.productId;
+
+    const likeKey = `liked_${productId}`;
+    const dislikeKey = `disliked_${productId}`;
+    const isLiked = localStorage.getItem(likeKey);
+
+    const action = isLiked ? 'unlike' : 'like';
+
+    $.post('/product/like', {
+        product_id: productId,
+        action: action,
+        _token: $('meta[name="csrf-token"]').attr('content')
+    }, function (data) {
+        if (isLiked) {
+            localStorage.removeItem(likeKey);
+            showMessage('❌ لایک حذف شد.', 'danger');
+        } else {
+            localStorage.setItem(likeKey, true);
+            localStorage.removeItem(dislikeKey);
+            showMessage('❤️ لایک ثبت شد!', 'success');
+        }
+
+        $('#likeCount').text(data.total_good_likes);
+        $('#goodLikeCount').text(data.total_good_likes);
+        $('#dislikeCount').text(data.total_bad_likes);
+        $('#badLikeCount').text(data.total_bad_likes);
+    });
+};
+
+dislikeBtn.onclick = () => {
+    const productId = modalEl.dataset.productId;
+
+    const dislikeKey = `disliked_${productId}`;
+    const likeKey = `liked_${productId}`;
+    const isDisliked = localStorage.getItem(dislikeKey);
+
+    const action = isDisliked ? 'undislike' : 'dislike';
+
+    $.post('/product/dislike', {
+        product_id: productId,
+        action: action,
+        _token: $('meta[name="csrf-token"]').attr('content')
+    }, function (data) {
+        if (isDisliked) {
+            localStorage.removeItem(dislikeKey);
+            showMessage('❌ دیسلایک حذف شد.', 'warning');
+        } else {
+            localStorage.setItem(dislikeKey, true);
+            localStorage.removeItem(likeKey);
+            showMessage('💔 دیسلایک ثبت شد.', 'info');
+        }
+
+        $('#dislikeCount').text(data.total_bad_likes);
+        $('#badLikeCount').text(data.total_bad_likes);
+        $('#likeCount').text(data.total_good_likes);
+        $('#goodLikeCount').text(data.total_good_likes);
+    });
+};
+
+</script>
+  
 @endsection
