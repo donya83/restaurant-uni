@@ -34,7 +34,8 @@
       data-image="{{ $product->image_url ?? '/assets/img/default.png' }}"
       data-likes="{{ $product->total_good_likes }}" data-dislikes="{{ $product->total_bad_likes }}"
       data-good-likes="{{ $product->total_good_likes }}" data-bad-likes="{{ $product->total_bad_likes }}"
-      data-rate="{{ $product->rate }}">
+      data-rate="{{ $product->rate }}"
+      data-product-version="{{ $product->updated_at->timestamp ?? now()->timestamp }}">
       <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
       <h3>{{ $product->title }}</h3>
       <p>{{ $product->description }}</p>
@@ -70,7 +71,8 @@
       data-image="{{ $product->image_url ?? '/assets/img/default.png' }}" data-likes="{{ $product->total_good_likes }}"
       data-rate="{{ $product->rate }}" data-good-likes="{{ $product->total_good_likes }}"
       data-bad-likes="{{ $product->total_bad_likes }}" data-dislikes="{{ $product->total_bad_likes }}"
-      onclick="openModalWithItem(this)">
+      onclick="openModalWithItem(this)"
+      data-product-version="{{ $product->updated_at->timestamp ?? now()->timestamp }}">
       <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
       <h4>{{ $product->title }}</h4>
       <p class="price">{{ number_format($product->price) }} تومان</p>
@@ -79,10 +81,7 @@
     </div>
   @endforeach
 
-
-
   </div>
-
 
 
   <!-- Modal for Product Details -->
@@ -154,8 +153,6 @@
     </div>
   </div>
   </div>
-
-
 
 
   <!-- modal for navbar -->
@@ -260,6 +257,8 @@
     </div>
   </div>
 
+
+
 @endsection
 
 @section('scripts')
@@ -345,44 +344,40 @@
 
 
 
-
-
     document.getElementById('submitRatingBtn').addEventListener('click', function () {
     const productId = modalEl.dataset.productId;
+    const productVersion = modalEl.dataset.productVersion;
     const rateKey = `rated_${productId}`;
-    const userRate = parseInt(document.getElementById('userRateValue').textContent);
+    const userRate = userRated[productId];
 
-    // بررسی: آیا کاربر قبلاً رأی داده؟
     if (localStorage.getItem(rateKey)) {
         showMessage('شما قبلاً امتیاز داده‌اید.', 'warning');
         return;
-      }
+    }
 
     $.ajax({
-      url: '/product/rate',
-      method: 'POST',
-      data: {
-      product_id: productId,
-      rate: userRate,
-      _token: $('meta[name="csrf-token"]').attr('content')
-      },
-      success: function (data) {
-      showMessage('✅ امتیاز شما ثبت شد.', 'success');
+        url: '/product/rate',
+        method: 'POST',
+        data: {
+            product_id: productId,
+            rate: userRate,
+            _token: $('meta[name="csrf-token"]').attr('content')
+        },
+        success: function (data) {
+            showMessage('✅ امتیاز شما ثبت شد.', 'success');
+            // ذخیره در localStorage
+            localStorage.setItem(rateKey, JSON.stringify({
+                rate: userRate,
+                version: productVersion
+            }));
 
-      // ثبت در localStorage
-      localStorage.setItem(rateKey, true);
-
-      // به‌روزرسانی نمایش میانگین امتیاز
-      document.getElementById('rateValue').textContent = data.new_average_rate;
-
-      // اختیاری: نمایش امتیاز شما (اگه کاربر بتونه ببینه)
-      // document.getElementById('userRateValue').textContent = userRate;
-      },
-      error: function () {
-      showMessage('❌ خطا در ثبت امتیاز.', 'danger');
-      }
+            document.getElementById('rateValue').textContent = data.new_average_rate;
+        },
+        error: function () {
+            showMessage('❌ خطا در ثبت امتیاز.', 'danger');
+        }
     });
-    });
+});
 
   </script>
 

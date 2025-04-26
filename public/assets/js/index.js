@@ -212,161 +212,129 @@ let disliked = {};
 let userRated = {};
 let productRated = {};
 
-const likeBtn = document.getElementById('likeBtn');
-const starsContainer = document.getElementById('stars');  // برای امتیاز محصول
-const starsUser = document.getElementById('starsUser');  // برای امتیاز شما
 const modalEl = document.getElementById('productModal');
+const likeBtn = document.getElementById('likeBtn');
+const starsContainer = document.getElementById('stars');
+const starsUser = document.getElementById('starsUser');
 const messageToastEl = document.getElementById('messageToast');
 const messageToast = new bootstrap.Toast(messageToastEl, { delay: 3000 });
 const messageToastBody = document.getElementById('messageToastBody');
 
-// تابع برای نمایش پیام
+// تابع نمایش پیام
 function showMessage(message, type = 'info') {
     messageToastEl.className = `toast text-white bg-${type}`;
     messageToastBody.textContent = message;
     messageToast.show();
 }
 
+// تابع باز کردن مدال با اطلاعات محصول
 function openModalWithItem(item) {
-  const img = item.dataset.image;
-  const title = item.dataset.title;
-  const description = item.dataset.description;
-  const price = item.dataset.price;
-  const likes = item.dataset.likes || 0;
-  const dislikes = item.dataset.dislikes || 0;
-  const rate = parseFloat(item.dataset.rate) || 0;
-  const goodLikes = parseInt(item.dataset.goodLikes) || 0;
-  const badLikes = parseInt(item.dataset.badLikes) || 0;
-  const productId = item.dataset.id;
+    const productId = item.dataset.id;
+    const productVersion = item.dataset.productVersion;
+    const rate = parseFloat(item.dataset.rate) || 0;
+    const goodLikes = parseInt(item.dataset.goodLikes) || 0;
+    const badLikes = parseInt(item.dataset.badLikes) || 0;
 
-  // نمایش در مدال
-  document.getElementById('modalImage').src = img;
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalDescription').textContent = description;
-  document.getElementById('modalPrice').textContent = price;
-  document.getElementById('likeCount').textContent = likes;
-  document.getElementById('goodLikeCount').textContent = goodLikes;
-  document.getElementById('badLikeCount').textContent = badLikes;
-  document.getElementById('dislikeCount').textContent = dislikes;
-  document.getElementById('rateValue').textContent = `${rate.toFixed(1)} از 5`;
+    modalEl.dataset.productId = productId;
+    modalEl.dataset.productVersion = productVersion;
 
-  // ذخیره آی‌دی برای استفاده در درخواست Ajax
-  modalEl.dataset.index = productId;
-  modalEl.dataset.productId = productId;
+    document.getElementById('modalImage').src = item.dataset.image;
+    document.getElementById('modalTitle').textContent = item.dataset.title;
+    document.getElementById('modalDescription').textContent = item.dataset.description;
+    document.getElementById('modalPrice').textContent = item.dataset.price;
+    document.getElementById('likeCount').textContent = item.dataset.likes;
+    document.getElementById('dislikeCount').textContent = item.dataset.dislikes;
+    document.getElementById('goodLikeCount').textContent = goodLikes;
+    document.getElementById('badLikeCount').textContent = badLikes;
+    document.getElementById('rateValue').textContent = `${rate.toFixed(1)} از 5`;
 
-  // استفاده از productId به عنوان index یکتا
-  const index = productId;
+    liked[productId] = { count: goodLikes, done: false };
+    disliked[productId] = { count: badLikes, done: false };
+    productRated[productId] = rate;
 
-  liked[index] = { count: goodLikes, done: false };
-  disliked[index] = { count: badLikes, done: false };
-  productRated[index] = rate;
-  if (!(index in userRated)) userRated[index] = 0;
+    if (!(productId in userRated)) userRated[productId] = 0;
 
-  renderProductStars(index);
-  renderUserStars(index);
+    loadLocalRating(productId, productVersion);
+    renderProductStars(productId);
+    renderUserStars(productId);
 
-  const modal = new bootstrap.Modal(modalEl);
-  modal.show();
+    const modal = new bootstrap.Modal(modalEl);
+    modal.show();
 }
 
-// تابع برای نمایش ستاره‌ها برای محصول
-function renderProductStars(index) {
+// بارگذاری امتیاز از لوکال‌استورج
+function loadLocalRating(productId, productVersion) {
+    const rateKey = `rated_${productId}`;
+    const storedData = localStorage.getItem(rateKey);
+
+    if (storedData) {
+        const parsedData = JSON.parse(storedData);
+        if (parsedData.version === productVersion) {
+            userRated[productId] = parsedData.rate;
+        } else {
+            localStorage.removeItem(rateKey);
+            userRated[productId] = 0;
+        }
+    }
+}
+
+// رسم ستاره‌های محصول
+function renderProductStars(productId) {
     starsContainer.innerHTML = '';
-    const rating = productRated[index] || 0;
+    const rating = productRated[productId] || 0;
 
     for (let i = 1; i <= 5; i++) {
         const star = document.createElement('i');
-        if (rating >= i) {
-            star.className = 'fas fa-star';
-        } else if (rating >= i - 0.5) {
-            star.className = 'fas fa-star-half-alt';
-        } else {
-            star.className = 'far fa-star';
-        }
-
+        star.className = rating >= i ? 'fas fa-star' : (rating >= i - 0.5 ? 'fas fa-star-half-alt' : 'far fa-star');
         star.style.color = '#ffc107';
         star.style.fontSize = '1.6rem';
-        star.style.cursor = 'pointer';
         star.style.marginLeft = '2px';
         starsContainer.appendChild(star);
     }
-    document.getElementById('rateValue').textContent = `${parseFloat(rating).toFixed(1)} از 5`;
+    document.getElementById('rateValue').textContent = `${rating.toFixed(1)} از 5`;
 }
 
-// تابع برای نمایش ستاره‌ها برای امتیاز شما
-function renderUserStars(index) {
+// رسم ستاره‌های امتیاز کاربر
+function renderUserStars(productId) {
     starsUser.innerHTML = '';
-    const userRating = userRated[index] || 0;
+    const userRating = userRated[productId] || 0;
     const rateTextEl = document.getElementById('userRateValue');
     rateTextEl.textContent = `${userRating} از 5`;
 
-    if (userRating <= 2) {
-        rateTextEl.style.color = 'red';
-    } else if (userRating === 3) {
-        rateTextEl.style.color = '#ffc107'; // زرد
-    } else if (userRating >= 4) {
-        rateTextEl.style.color = 'limegreen'; // سبز
-    }
+    rateTextEl.style.color = userRating <= 2 ? 'red' : (userRating === 3 ? '#ffc107' : 'limegreen');
 
     for (let i = 1; i <= 5; i++) {
         const star = document.createElement('i');
-        if (userRating >= i) {
-            star.className = 'fas fa-star';
-        } else if (userRating >= i - 0.5) {
-            star.className = 'fas fa-star-half-alt';
-        } else {
-            star.className = 'far fa-star';
-        }
-
+        star.className = userRating >= i ? 'fas fa-star' : (userRating >= i - 0.5 ? 'fas fa-star-half-alt' : 'far fa-star');
         star.style.color = '#ffc107';
         star.style.fontSize = '1.6rem';
         star.style.cursor = 'pointer';
         star.style.marginLeft = '2px';
-
         star.classList.add('star-animation');
 
-        // امتیازدهی با کلیک
         star.addEventListener('click', () => {
-            if (userRated[index] === i) {
-                userRated[index] = 0;
-                showMessage('❌ امتیاز حذف شد.', 'danger');
-            } else {
-                userRated[index] = i;
-                showMessage(`⭐ امتیاز شما: ${i} ستاره ثبت شد.`, 'info');
-            }
-            renderUserStars(index);
+            userRated[productId] = (userRated[productId] === i) ? 0 : i;
+            showMessage(userRated[productId] ? `⭐ امتیاز شما: ${i} ستاره ثبت شد.` : '❌ امتیاز حذف شد.', userRated[productId] ? 'info' : 'danger');
+            renderUserStars(productId);
         });
 
         starsUser.appendChild(star);
     }
-    document.getElementById('userRateValue').textContent = `${userRating} از 5`;
 }
 
-// بارگذاری امتیاز ذخیره‌شده از localStorage بعد از رفرش صفحه
+// ثبت سفارش
+const orderBtn = document.getElementById('orderBtn');
+orderBtn.onclick = () => {
+    const title = document.getElementById('modalTitle').textContent;
+    showMessage(`📦 سفارش "${title}" ثبت شد!`, 'success');
+};
+
+// رویداد کلیک روی محصولات
 document.addEventListener('DOMContentLoaded', () => {
-    const productId = modalEl.dataset.productId;
-    const rateKey = `rated_${productId}`;
-    const userRate = localStorage.getItem(rateKey);
-
-    if (userRate) {
-        userRated[productId] = parseInt(userRate); // بارگذاری امتیاز ذخیره‌شده
-        renderUserStars(productId); // بازنشانی نمایش ستاره‌ها برای کاربر
-    }
-
-    // بقیه کدهای مربوط به رویدادهای دیگر
     document.querySelectorAll('.card, .drink-item').forEach(item => {
         item.addEventListener('click', () => {
             openModalWithItem(item);
         });
     });
 });
-
-
-
-// دکمه ثبت سفارش
-const orderBtn = document.getElementById('orderBtn');
-orderBtn.onclick = () => {
-    const title = document.getElementById('modalTitle').textContent;
-    showMessage(`📦 سفارش "${title}" ثبت شد!`, 'success');
-};
 
