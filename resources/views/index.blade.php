@@ -141,9 +141,9 @@
         </div>
 
         <div class="mt-3">
-          <button id="submitRatingBtn" class="btn btn-sm price ms-3">ثبت امتیاز</button>
+        <button id="submitRatingBtn" class="btn btn-sm price ms-3">ثبت امتیاز</button>
         </div>
-  
+
 
         <div class="mt-4">
         <button class="btn price" id="orderBtn">📦 ثبت سفارش</button>
@@ -353,10 +353,10 @@
     const userRate = parseInt(document.getElementById('userRateValue').textContent);
 
     // بررسی: آیا کاربر قبلاً رأی داده؟
-    // if (localStorage.getItem(rateKey)) {
-    //     showMessage('شما قبلاً امتیاز داده‌اید.', 'warning');
-    //     return;
-    // }
+    if (localStorage.getItem(rateKey)) {
+        showMessage('شما قبلاً امتیاز داده‌اید.', 'warning');
+        return;
+      }
 
     $.ajax({
       url: '/product/rate',
