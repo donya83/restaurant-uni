@@ -35,6 +35,7 @@
       data-likes="{{ $product->total_good_likes }}" data-dislikes="{{ $product->total_bad_likes }}"
       data-good-likes="{{ $product->total_good_likes }}" data-bad-likes="{{ $product->total_bad_likes }}"
       data-rate="{{ $product->rate }}"
+      data-status="{{ $product->status }}"
       data-product-version="{{ $product->updated_at->timestamp ?? now()->timestamp }}">
       <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
       <h3>{{ $product->title }}</h3>
@@ -72,7 +73,8 @@
       data-rate="{{ $product->rate }}" data-good-likes="{{ $product->total_good_likes }}"
       data-bad-likes="{{ $product->total_bad_likes }}" data-dislikes="{{ $product->total_bad_likes }}"
       onclick="openModalWithItem(this)"
-      data-product-version="{{ $product->updated_at->timestamp ?? now()->timestamp }}">
+      data-product-version="{{ $product->updated_at->timestamp ?? now()->timestamp }}"
+      data-status="{{ $product->status }}">
       <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
       <h4>{{ $product->title }}</h4>
       <p class="price">{{ number_format($product->price) }} تومان</p>
@@ -143,6 +145,11 @@
         <button id="submitRatingBtn" class="btn btn-sm price ms-3">ثبت امتیاز</button>
         </div>
 
+        <div class="mt-3">
+          <span class="fw-bold">📌 وضعیت:</span>
+          <span id="productStatus" class="badge rounded-pill px-3 py-2 ms-2"></span>
+        </div>
+        
 
         <div class="mt-4">
         <button class="btn price" id="orderBtn">📦 ثبت سفارش</button>
@@ -265,7 +272,7 @@
 
   <script>
 
-
+    //like
     likeBtn.onclick = () => {
     const productId = modalEl.dataset.productId;
     const likeKey = `liked_${productId}`;
@@ -304,6 +311,8 @@
     });
     };
 
+
+    //dislike
     dislikeBtn.onclick = () => {
     const productId = modalEl.dataset.productId;
     const dislikeKey = `disliked_${productId}`;
@@ -343,7 +352,7 @@
     };
 
 
-
+    //user rate
     document.getElementById('submitRatingBtn').addEventListener('click', function () {
     const productId = modalEl.dataset.productId;
     const productVersion = modalEl.dataset.productVersion;
@@ -351,33 +360,33 @@
     const userRate = userRated[productId];
 
     if (localStorage.getItem(rateKey)) {
-        showMessage('شما قبلاً امتیاز داده‌اید.', 'warning');
-        return;
+      showMessage('شما قبلاً امتیاز داده‌اید.', 'warning');
+      return;
     }
 
     $.ajax({
-        url: '/product/rate',
-        method: 'POST',
-        data: {
-            product_id: productId,
-            rate: userRate,
-            _token: $('meta[name="csrf-token"]').attr('content')
-        },
-        success: function (data) {
-            showMessage('✅ امتیاز شما ثبت شد.', 'success');
-            // ذخیره در localStorage
-            localStorage.setItem(rateKey, JSON.stringify({
-                rate: userRate,
-                version: productVersion
-            }));
+      url: '/product/rate',
+      method: 'POST',
+      data: {
+      product_id: productId,
+      rate: userRate,
+      _token: $('meta[name="csrf-token"]').attr('content')
+      },
+      success: function (data) {
+      showMessage('✅ امتیاز شما ثبت شد.', 'success');
+      // ذخیره در localStorage
+      localStorage.setItem(rateKey, JSON.stringify({
+        rate: userRate,
+        version: productVersion
+      }));
 
-            document.getElementById('rateValue').textContent = data.new_average_rate;
-        },
-        error: function () {
-            showMessage('❌ خطا در ثبت امتیاز.', 'danger');
-        }
+      document.getElementById('rateValue').textContent = data.new_average_rate;
+      },
+      error: function () {
+      showMessage('❌ خطا در ثبت امتیاز.', 'danger');
+      }
     });
-});
+    });
 
   </script>
 

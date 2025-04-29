@@ -1200,4 +1200,69 @@
     }
   }
 
+
+  @keyframes glowbadgesucsses {
+    from {
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    }
+    to {
+      box-shadow: 0 0 15px rgba(25, 135, 84, 0.8); /* رنگ سبز */
+    }
+}
+  
+  .badge.bg-success {
+    background-color: #198754 !important;
+    color: white;
+    animation: glowbadgesucsses 2s ease-in-out infinite alternate;
+    }
+  
+    @keyframes glowbadgeerror {
+      from {
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+      }
+      to {
+        box-shadow: 0 0 15px rgba(220, 53, 69, 0.8);
+      }
+  }
+  
+  
+  .badge.bg-danger {
+    background-color: #dc3545 !important;
+    color: white;
+    animation: glowbadgeerror 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glowbadgewarning {
+    from {
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    }
+    to {
+      box-shadow: 0 0 15px rgba(255, 193, 7, 0.8);
+    }
+}
+
+  
+  .badge.bg-warning {
+    background-color: #ffc107 !important;
+    color: white !important;
+    animation: glowbadgewarning 2s ease-in-out infinite alternate;
+  }
+    
+  @keyframes glowbadgeunkhnown {
+    from {
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    }
+    to {
+      box-shadow: 0 0 15px rgb(95, 102, 109);
+    }
+}
+
+  
+  .badge.bg-secondary {
+    background-color: rgb(108, 117, 125)  !important;
+    color: white;
+    animation: glowbadgeunkhnown 2s ease-in-out infinite alternate;
+  }
+    
+
   

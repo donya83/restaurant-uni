@@ -25,6 +25,7 @@ return new class extends Migration
             $table->integer('total_good_likes');
             $table->integer('total_bad_likes');
             $table->string('image_url')->nullable();
+            $table->integer('status')->default(1);
             $table->timestamps();
 
         });

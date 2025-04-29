@@ -1,3 +1,5 @@
+
+//نوبار
 window.addEventListener("load", () => {
   const loader = document.getElementById("hex-loader");
   const mainContent = document.getElementById("main-content");
@@ -89,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   
-
+// کروسل ها
   $(document).ready(function () {
     function initCarousel(id) {
         const $owl = $(id);
@@ -202,10 +204,6 @@ $(document).ready(function () {
 
 
 
-
-
-
-
 //بخش مدا
 let liked = {};
 let disliked = {};
@@ -234,7 +232,27 @@ function openModalWithItem(item) {
     const rate = parseFloat(item.dataset.rate) || 0;
     const goodLikes = parseInt(item.dataset.goodLikes) || 0;
     const badLikes = parseInt(item.dataset.badLikes) || 0;
-
+    const statusEl = document.getElementById('productStatus');
+    const status = parseInt(item.dataset.status) || 0;
+    
+    switch (status) {
+        case 0:
+            statusEl.textContent = "غیرفعال";
+            statusEl.className = "badge bg-danger rounded-pill px-3 py-2";
+            break;
+        case 1:
+            statusEl.textContent = "موجود";
+            statusEl.className = "badge bg-success rounded-pill px-3 py-2";
+            break;
+        case 2:
+            statusEl.textContent = "ناموجود";
+            statusEl.className = "badge bg-warning text-dark rounded-pill px-3 py-2";
+            break;
+        default:
+            statusEl.textContent = "نامشخص";
+            statusEl.className = "badge bg-secondary rounded-pill px-3 py-2";
+    }
+    
     modalEl.dataset.productId = productId;
     modalEl.dataset.productVersion = productVersion;
 
@@ -260,6 +278,8 @@ function openModalWithItem(item) {
 
     const modal = new bootstrap.Modal(modalEl);
     modal.show();
+
+    
 }
 
 // بارگذاری امتیاز از لوکال‌استورج

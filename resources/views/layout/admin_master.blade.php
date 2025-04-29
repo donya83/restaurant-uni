@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت منوی رستوران | لوکس</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/assets/img/logo.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Vazir:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- اضافه کردن لینک بوت‌استرپ -->
+    <link rel="stylesheet" href="/assets/bootstrap-5.3/css/bootstrap.min.css" />
+    <!-- fontawesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- fontawesome pro -->
+    <link rel="stylesheet" href="/assets/fontawesome/css/all.css">
+    <!-- لینک owlcarousel -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+    {{--
+    <link rel="stylesheet" href="/assets/css/owl.carousel.min.css" />
+    <link rel="stylesheet" href="/assets/css/owl.theme.default.min.css" /> --}}
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+    <!-- لینک استایل ها -->
+    <link rel="stylesheet" href="/assets/admin_src/assets/css/index.css">
+
+    @yield('title')
+
+    @yield('styles')
+
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- نوار کناری -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>
+                    <i class="fas fa-crown"></i>
+                    رستوران لوکس
+                </h2>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="#" class="active">
+                        <i class="fas fa-tachometer-alt"></i>
+                        داشبورد
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-utensils"></i>
+                        منوی غذاها
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-list-alt"></i>
+                        دسته‌بندی‌ها
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-shopping-basket"></i>
+                        سفارشات
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-users"></i>
+                        مشتریان
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-chart-line"></i>
+                        آمار و گزارشات
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-cog"></i>
+                        تنظیمات
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="مدیریت" class="user-avatar floating">
+                    <h4 class="user-name">علیرضا محمدی</h4>
+                    <span class="user-role">مدیر رستوران</span>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="main-content">
+            <div class="header">
+                <div class="page-title">
+                    <i class="fas fa-utensils"></i>
+                    مدیریت منوی رستوران
+                </div>
+
+                <div class="user-actions">
+
+                    <!-- منوی نوتیفیکیشن -->
+                    <!-- آیکون نوتیفیکیشن -->
+                    <div class="notification-container">
+                        <div class="notification-btn" id="notification-toggle">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notification-badge">3</span>
+                        </div>
+
+                        <!-- منوی اعلان -->
+                        <div id="notification-menu" class="notification-menu">
+                            <div class="notification-header">
+                                <span>اعلان‌ها</span>
+                            </div>
+                            <div id="notification-list" class="notification-list">
+                                <!-- اعلان‌ها به صورت داینامیک بارگذاری می‌شوند -->
+                            </div>
+                            <div class="load-more-wrapper">
+                                <button id="load-more-btn" class="load-more-btn">نمایش بیشتر</button>
+                                <button id="show-less-btn" class="load-more-btn" style="display: none;">نمایش
+                                    کمتر</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <div class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            @yield('content')
+        </div>
+
+
+    </div>
+
+
+
+    <!-- مدال تایید خروج -->
+    <div id="logoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>آیا مطمئن هستید؟</h3>
+            </div>
+            <div class="modal-body">
+                <p>برای خروج از سیستم، روی دکمه "خروج" کلیک کنید.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="cancel-btn" id="cancelLogout">لغو</button>
+                <button class="confirm-btn" id="confirmLogout">خروج</button>
+            </div>
+
+            <!-- پیغام موفقیت داخل مدال -->
+            <div id="exitMessage" class="exit-message" style="display: none;">
+                <p>شما با موفقیت از حساب خود خارج شدید!</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!--scripts-->
+    <script src="/assets/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script src="/assets/bootstrap-5.3/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+
+    <script src="/assets/admin_src/assets/js/index.js"></script>
+
+    @yield('scripts')
+
+</body>
+
+</html>

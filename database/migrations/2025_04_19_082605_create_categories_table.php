@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('type')->default('food');
             $table->string('title');
+            $table->integer('status')->default(1);
             $table->timestamps();
         });
     }
