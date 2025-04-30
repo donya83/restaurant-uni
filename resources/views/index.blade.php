@@ -54,7 +54,6 @@
 
 
     <!--drinks-->
-    <h2 class="section-title">🥤 نوشیدنی‌ها</h2>
 
     @foreach($drinkCategories as $category)
     <!-- hr -->

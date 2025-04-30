@@ -1,6 +1,25 @@
+// loader
+window.addEventListener("load", () => {
+    const loader = document.getElementById("hex-loader");
+    const mainContent = document.getElementById("main-content");
+
+        setTimeout(() => {
+        loader.classList.add("fade-out");
+        }, 100); 
+    
+        setTimeout(() => {
+        loader.style.display = "none";  
+        mainContent.style.display = "block"; 
+        }, 600); 
+        
+        document.documentElement.style.overflow = 'auto';
+        document.body.style.overflow = 'auto';
+    });
+
+
 // نمایش/مخفی کردن فرم افزودن آیتم
 document.getElementById('add-item-btn').addEventListener('click', function () {
-    const form = document.getElementById('add-item-form');
+    const form = document.getElementById('show-add-item-form');
     if (form.style.display === 'none') {
         form.style.display = 'block';
         this.innerHTML = '<i class="fas fa-times"></i> انصراف';
@@ -9,6 +28,20 @@ document.getElementById('add-item-btn').addEventListener('click', function () {
         this.innerHTML = '<i class="fas fa-plus"></i> افزودن آیتم جدید';
     }
 });
+
+
+// نمایش/مخفی کردن فرم افزودن دسته بندی
+document.getElementById('add-category-btn').addEventListener('click', function () {
+    const form = document.getElementById('show-add-category-form');
+    if (form.style.display === 'none') {
+        form.style.display = 'block';
+        this.innerHTML = '<i class="fas fa-times"></i> انصراف';
+    } else {
+        form.style.display = 'none';
+        this.innerHTML = '<i class="fas fa-plus"></i> افزودن دسته بندی جدید';
+    }
+});
+
 
 // نمایش/مخفی کردن منوی کناری در موبایل
 const sidebar = document.querySelector('.sidebar');
@@ -190,3 +223,8 @@ window.addEventListener('click', function (event) {
     }
 });
     
+
+
+
+
+

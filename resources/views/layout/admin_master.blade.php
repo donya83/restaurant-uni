@@ -32,7 +32,64 @@
 
 </head>
 
-<body>
+<body class="hex-loader--active">
+    <!-- loader -->
+    <div id="hex-loader" class="hex-loader__wrapper">
+        <div class="hex-loader__hexagon" aria-label="Animated hexagonal ripples">
+            <!-- 6 groups of 6 sectors -->
+            <div class="hex-loader__group">
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+            </div>
+            <div class="hex-loader__group">
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+            </div>
+            <div class="hex-loader__group">
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+            </div>
+            <div class="hex-loader__group">
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+            </div>
+            <div class="hex-loader__group">
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+            </div>
+            <div class="hex-loader__group">
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+                <div class="hex-loader__sector"></div>
+            </div>
+        </div>
+        <!-- <p style="text-align:center; font-family:sans-serif; color:var(--hex-loader-fg);">در حال بارگذاری...</p> -->
+    </div>
+
+
     <div class="admin-container">
         <!-- نوار کناری -->
         <div class="sidebar">
