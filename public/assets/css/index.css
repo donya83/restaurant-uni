@@ -23,7 +23,17 @@
       filter: brightness(0.6);
       /* اگه بک‌گراند خیلی روشنه */
     }
-
+    ::-moz-selection {
+      /* Code for Firefox */
+      color: #b88c4a;
+      background: #2a2a2a;
+  }
+  
+  ::selection {
+      color: #b88c4a;
+      background: #2a2a2a;
+  }
+  
     html {
       scroll-behavior: smooth;
     }
