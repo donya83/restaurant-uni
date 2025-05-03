@@ -13,74 +13,70 @@
 
 
     <!-- استفاده از Owl Carousel -->
-    <!-- food section-->
-    @foreach($foodCategories as $category)
-    <!--hr-->
+<!-- غذا و پیش‌غذا -->
+@foreach($foodCategories as $category)
     <div class="sharp-hr-container mt-5" id="category-{{ $category->id }}">
-    <hr class="sharp-hr" />
-    <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
-    <hr class="sharp-hr" />
+        <hr class="sharp-hr" />
+        <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
+        <hr class="sharp-hr" />
     </div>
 
-    <!-- food section-->
     <div class="owl-carousel owl-theme carousel-category" id="owl-carousel1-{{ $category->id }}">
-    @foreach($category->get_product->chunk(2) as $chunk)
-    <div class="item pt-4">
-      <div class="row g-4 h-100">
-      @foreach($chunk as $product)
-      <div class="col-lg-12 col-md-6" style="cursor: pointer">
-      <div class="card h-100" data-id="{{ $product->id }}" data-title="{{ $product->title }}"
-      data-description="{{ $product->description }}" data-price="{{ number_format($product->price) }} تومان"
-      data-image="{{ $product->image_url ?? '/assets/img/default.png' }}"
-      data-likes="{{ $product->total_good_likes }}" data-dislikes="{{ $product->total_bad_likes }}"
-      data-good-likes="{{ $product->total_good_likes }}" data-bad-likes="{{ $product->total_bad_likes }}"
-      data-rate="{{ $product->rate }}"
-      data-status="{{ $product->status }}"
-      data-product-version="{{ $product->updated_at->timestamp ?? now()->timestamp }}">
-      <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
-      <h3>{{ $product->title }}</h3>
-      <p>{{ $product->description }}</p>
-      <div class="price">{{ number_format($product->price) }} تومان</div>
-      </div>
-      </div>
-    @endforeach
-      </div>
+        @foreach($category->get_product->chunk(2) as $chunk)
+            <div class="item pt-4">
+                <div class="row g-4 h-100">
+                    @foreach($chunk as $product)
+                        <div class="col-lg-12 col-md-6" style="cursor: pointer">
+                            <div class="card h-100" data-id="{{ $product->id }}"
+                                data-title="{{ $product->title }}" data-description="{{ $product->description }}"
+                                data-price="{{ number_format($product->price) }} تومان"
+                                data-image="{{ $product->image_url ?? '/assets/img/default.png' }}"
+                                data-likes="{{ $product->total_good_likes }}" data-dislikes="{{ $product->total_bad_likes }}"
+                                data-rate="{{ $product->rate }}" data-status="{{ $product->status }}"
+                                data-product-version="{{ $product->updated_at->timestamp ?? now()->timestamp }}">
+                                <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
+                                <h3>{{ $product->title }}</h3>
+                                <p>{{ $product->description }}</p>
+                                <div class="price">{{ number_format($product->price) }} تومان</div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endforeach
     </div>
-  @endforeach
-    </div>
-  @endforeach
+@endforeach
 
 
 
 
-    <!--drinks-->
 
-    @foreach($drinkCategories as $category)
-    <!-- hr -->
+<!-- نوشیدنی، دسر، کافی‌شاپ و ویژه -->
+@foreach($drinkCategories as $category)
     <div class="sharp-hr-container mt-5" id="category-{{ $category->id }}">
-    <hr class="sharp-hr" />
-    <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
-    <hr class="sharp-hr" />
+        <hr class="sharp-hr" />
+        <span class="highlight-text">⊹⊱ {{ $category->title }} ⊰⊹</span>
+        <hr class="sharp-hr" />
     </div>
 
-    <!-- drink section -->
     <div class="beverage-bar owl-carousel owl-theme beverage-carousel" id="owl-carousel2-{{ $category->id }}">
-    @foreach($category->get_product as $product)
-    <div class="drink-item item" style="cursor: pointer" data-title="{{ $product->title }}" data-id="{{ $product->id }}"
-      data-description="{{ $product->description }}" data-price="{{ number_format($product->price) }} تومان"
-      data-image="{{ $product->image_url ?? '/assets/img/default.png' }}" data-likes="{{ $product->total_good_likes }}"
-      data-rate="{{ $product->rate }}" data-good-likes="{{ $product->total_good_likes }}"
-      data-bad-likes="{{ $product->total_bad_likes }}" data-dislikes="{{ $product->total_bad_likes }}"
-      onclick="openModalWithItem(this)"
-      data-product-version="{{ $product->updated_at->timestamp ?? now()->timestamp }}"
-      data-status="{{ $product->status }}">
-      <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
-      <h4>{{ $product->title }}</h4>
-      <p class="price">{{ number_format($product->price) }} تومان</p>
+        @foreach($category->get_product as $product)
+            <div class="drink-item item" style="cursor: pointer" data-id="{{ $product->id }}"
+                data-title="{{ $product->title }}" data-description="{{ $product->description }}"
+                data-price="{{ number_format($product->price) }} تومان"
+                data-image="{{ $product->image_url ?? '/assets/img/default.png' }}"
+                data-likes="{{ $product->total_good_likes }}" data-rate="{{ $product->rate }}"
+                data-good-likes="{{ $product->total_good_likes }}" data-bad-likes="{{ $product->total_bad_likes }}"
+                data-dislikes="{{ $product->total_bad_likes }}" onclick="openModalWithItem(this)"
+                data-product-version="{{ $product->updated_at->timestamp ?? now()->timestamp }}"
+                data-status="{{ $product->status }}">
+                <img src="{{ $product->image_url ?? '/assets/img/default.png' }}" alt="{{ $product->title }}">
+                <h4>{{ $product->title }}</h4>
+                <p class="price">{{ number_format($product->price) }} تومان</p>
+            </div>
+        @endforeach
     </div>
-  @endforeach
-    </div>
-  @endforeach
+@endforeach
 
   </div>
 

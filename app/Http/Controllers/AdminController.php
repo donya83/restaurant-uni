@@ -164,4 +164,32 @@ class AdminController extends Controller
         // بازگشت پاسخ JSON برای تأیید عملیات موفق
         return response()->json(['success' => true]);
     }
+
+    public function get_product($id)
+    {
+        $product = Product::findOrFail($id);
+        return response()->json($product);
+    }
+
+    public function update_product(Request $request)
+    {
+        $product = Product::findOrFail($request->id);
+        $product->update([
+            'title' => $request->title,
+            'price' => $request->price,
+            'category_id' => $request->category_id,
+            'status' => $request->status,
+            'description' => $request->description,
+        ]);
+    
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('products', 'public');
+            $product->image_url = '/storage/' . $path;
+            $product->save();
+        }
+    
+        return response()->json(['message' => 'محصول با موفقیت به‌روزرسانی شد.']);
+    }
+    
+
 }

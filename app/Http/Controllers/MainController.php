@@ -122,11 +122,11 @@ class MainController extends Controller
     public function index()
     {
 
-        $categories = Category::all();
+        // $categories = Category::all();
 
-        $foodCategories = Category::where('type', 'food')->with('get_product')->get();
-        $drinkCategories = Category::where('type', 'drink')->with('get_product')->get();
-
+        $foodCategories = Category::whereIn('type', ['food', 'appetizer'])->with('get_product')->get();
+        $drinkCategories = Category::whereIn('type', ['drink', 'dessert', 'ice_cream', 'cake', 'coffee', 'tea', 'milkshake', 'smoothie', 'kids', 'diet', 'vegan'])->with('get_product')->get();
+        
         return view('index', [
             'foodCategories' => $foodCategories,
             'drinkCategories' => $drinkCategories,

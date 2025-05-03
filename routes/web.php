@@ -17,16 +17,17 @@ use Illuminate\Support\Facades\Route;
 //     return view('index');
 // });
 
-Route::get('/',[\App\Http\Controllers\MainController::class,'index']);
+Route::get('/', [\App\Http\Controllers\MainController::class, 'index']);
 
 Route::post('/product/like', [\App\Http\Controllers\MainController::class, 'like']);
 Route::post('/product/dislike', [\App\Http\Controllers\MainController::class, 'dislike']);
 Route::post('/product/rate', [\App\Http\Controllers\MainController::class, 'rate']);
 
-Route::middleware(\App\Http\Middleware\AdminMiddleware::class)->prefix('/admin')->group(function(){
-    Route::get('/',[\App\Http\Controllers\AdminController::class,'index']);
+Route::middleware(\App\Http\Middleware\AdminMiddleware::class)->prefix('/admin')->group(function () {
+    Route::get('/', [\App\Http\Controllers\AdminController::class, 'index']);
     Route::post('/products/store', [\App\Http\Controllers\AdminController::class, 'product_store']);
     Route::post('/categories/store', [\App\Http\Controllers\AdminController::class, 'category_store']);
     Route::delete('/products/{id}', [\App\Http\Controllers\AdminController::class, 'delete_product']);
+    Route::get('/products/{id}', [\App\Http\Controllers\AdminController::class, 'get_product']);
+    Route::post('/products/update', [\App\Http\Controllers\AdminController::class, 'update_product']);
 });
-

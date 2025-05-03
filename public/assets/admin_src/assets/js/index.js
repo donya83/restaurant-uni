@@ -3,18 +3,18 @@ window.addEventListener("load", () => {
     const loader = document.getElementById("hex-loader");
     const mainContent = document.getElementById("main-content");
 
-        setTimeout(() => {
+    setTimeout(() => {
         loader.classList.add("fade-out");
-        }, 100); 
-    
-        setTimeout(() => {
-        loader.style.display = "none";  
-        mainContent.style.display = "block"; 
-        }, 600); 
-        
-        document.documentElement.style.overflow = 'auto';
-        document.body.style.overflow = 'auto';
-    });
+    }, 100);
+
+    setTimeout(() => {
+        loader.style.display = "none";
+        mainContent.style.display = "block";
+    }, 600);
+
+    document.documentElement.style.overflow = 'auto';
+    document.body.style.overflow = 'auto';
+});
 
 
 // نمایش/مخفی کردن فرم افزودن آیتم
@@ -102,12 +102,12 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('exitMessage').style.display = 'block';
 
         // بعد از 3 ثانیه، پیغام رو مخفی کنیم
-        setTimeout(function() {
+        setTimeout(function () {
             document.getElementById('exitMessage').style.display = 'none';
         }, 3000); // 3 ثانیه
 
         // هدایت کاربر به صفحه خروج (در صورت نیاز)
-        setTimeout(function() {
+        setTimeout(function () {
             window.location.href = "/logout"; // آدرس لاگ‌اوت خودت رو بزار اینجا
         }, 3000); // بعد از 3 ثانیه به صفحه خروج هدایت میشه
     });
@@ -222,9 +222,22 @@ window.addEventListener('click', function (event) {
         notificationMenu.style.display = 'none';
     }
 });
-    
 
 
 
 
 
+// بستن مدال وقتی بیرون از آن کلیک شود
+$(document).ready(function () {
+    // زمانی که کاربر روی پس‌زمینه (modal-edit-overlay) کلیک می‌کند، مدال بسته شود
+    $('.modal-edit-overlay').click(function (event) {
+        if ($(event.target).hasClass('modal-edit-overlay')) {
+            $('#editModal').hide();
+        }
+    });
+
+    // جلوگیری از بستن مدال وقتی داخل مدال کلیک می‌شود
+    $('.modal-edit-dialog').click(function (event) {
+        event.stopPropagation();
+    });
+});

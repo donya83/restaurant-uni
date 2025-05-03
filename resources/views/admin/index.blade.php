@@ -134,64 +134,64 @@
                     </thead>
                     <tbody>
                         @foreach($products as $product)
-                                                @php
-                                                    switch ($product->status) {
-                                                        case 0:
-                                                            $statusText = 'غیرفعال';
-                                                            $statusClass = 'badge-soft bg-soft-danger';
-                                                            $statusIcon = 'fas fa-times-circle';
-                                                            break;
-                                                        case 1:
-                                                            $statusText = 'موجود';
-                                                            $statusClass = 'badge-soft bg-soft-success';
-                                                            $statusIcon = 'fas fa-check-circle';
-                                                            break;
-                                                        case 2:
-                                                            $statusText = 'ناموجود';
-                                                            $statusClass = 'badge-soft bg-soft-warning';
-                                                            $statusIcon = 'fas fa-exclamation-circle';
-                                                            break;
-                                                        default:
-                                                            $statusText = 'نامشخص';
-                                                            $statusClass = 'badge-soft bg-soft-secondary';
-                                                            $statusIcon = 'fas fa-question-circle';
-                                                            break;
-                                                    }
-                                                @endphp
+                            @php
+                                switch ($product->status) {
+                                    case 0:
+                                        $statusText = 'غیرفعال';
+                                        $statusClass = 'badge-soft bg-soft-danger';
+                                        $statusIcon = 'fas fa-times-circle';
+                                        break;
+                                    case 1:
+                                        $statusText = 'موجود';
+                                        $statusClass = 'badge-soft bg-soft-success';
+                                        $statusIcon = 'fas fa-check-circle';
+                                        break;
+                                    case 2:
+                                        $statusText = 'ناموجود';
+                                        $statusClass = 'badge-soft bg-soft-warning';
+                                        $statusIcon = 'fas fa-exclamation-circle';
+                                        break;
+                                    default:
+                                        $statusText = 'نامشخص';
+                                        $statusClass = 'badge-soft bg-soft-secondary';
+                                        $statusIcon = 'fas fa-question-circle';
+                                        break;
+                                }
+                            @endphp
                             <tr id="product-row-{{ $product->id }}">
-                                                    <td>
-                                                        <img src="{{ $product->image_url ?? '/assets/img/default.png' }}"
-                                                            alt="{{ $product->title }}" class="menu-item-img"
-                                                            style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
-                                                    </td>
-                                                    <td>
-                                                        <div class="menu-item">
-                                                            <div>
-                                                                <div class="menu-item-name">{{ $product->title }}</div>
-                                                                <span class="menu-item-category">{{ $product->get_category->title ?? '---' }}</span>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="price">{{ number_format($product->price) }} تومان</td>
-                                                    <td>{{ $product->get_category->title ?? '---' }}</td>
-                                                    <td>
-                                                        <span class="{{ $statusClass }}">
-                                                            <i class="{{ $statusIcon }} me-1"></i> {{ $statusText }}
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <div class="actions">
-                                                            <button class="action-btn edit-btn" onclick="editProduct({{ $product->id }})"
-                                                                title="ویرایش">
-                                                                <i class="fas fa-edit"></i>
-                                                            </button>
-                                                            <button class="action-btn delete-btn" onclick="deleteProduct({{ $product->id }})"
-                                                                title="حذف">
-                                                                <i class="fas fa-trash"></i>
-                                                            </button>
-                                                        </div>
-                                                    </td>
-                                                </tr>
+                                <td>
+                                    <img src="{{ $product->image_url ?? '/assets/img/default.png' }}"
+                                        alt="{{ $product->title }}" class="menu-item-img"
+                                        style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                                </td>
+                                <td>
+                                    <div class="menu-item">
+                                        <div>
+                                            <div class="menu-item-name">{{ $product->title }}</div>
+                                            <span class="menu-item-category">{{ $product->get_category->title ?? '---' }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="price">{{ number_format($product->price) }} تومان</td>
+                                <td>{{ $product->get_category->title ?? '---' }}</td>
+                                <td>
+                                    <span class="{{ $statusClass }}">
+                                        <i class="{{ $statusIcon }} me-1"></i> {{ $statusText }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="action-btn edit-btn" onclick="editProduct({{ $product->id }})"
+                                            title="ویرایش">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="action-btn delete-btn" onclick="deleteProduct({{ $product->id }})"
+                                            title="حذف">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
                         @endforeach
                     </tbody>
                 </table>
@@ -278,7 +278,7 @@
                 </h3>
             </div>
 
-            <form id="add-category-form">
+            <form id="add-category-form" method="POST">
                 <div class="form-group">
                     <label for="category-title">عنوان دسته‌بندی</label>
                     <input type="text" id="category-title" name="title" class="form-control" placeholder="مثال: غذای اصلی">
@@ -286,31 +286,112 @@
 
                 <div class="form-group">
                     <label for="category-type">نوع دسته‌بندی</label>
-                    <input type="text" id="category-type" name="type" class="form-control"
-                        placeholder="مثال: food, drink, dessert...">
+                    <select id="category-type" name="type" class="form-control">
+                        <option value="">-- انتخاب نوع --</option>
+                        <option value="food">غذا</option>
+                        <option value="appetizer">پیش‌غذا</option>
+                        <option value="drink">نوشیدنی</option>
+                        <option value="dessert">دسر</option>
+                        <option value="ice_cream">بستنی</option>
+                        <option value="cake">کیک</option>
+                        <option value="coffee">قهوه</option>
+                        <option value="tea">چای</option>
+                        <option value="milkshake">میلک‌شیک</option>
+                        <option value="smoothie">اسموتی</option>
+                        <option value="kids">کودک</option>
+                        <option value="diet">رژیمی</option>
+                        <option value="vegan">گیاه‌خواری</option>
+                        <option value="special">ویژه</option>
+                    </select>
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="submit-btn shine">
+                    <button type="submit" class="shine filter-btn">
                         <i class="fas fa-save"></i>
                         ذخیره دسته‌بندی
                     </button>
                 </div>
             </form>
-
         </div>
 
 
     </div>
 
 
+    <!-- Modal ویرایش محصول -->
+    <div id="editModal" class="modal-edit-overlay" style="display:none;">
+        <div class="modal-edit-dialog">
+            <div class="modal-edit-content">
+                <div class="modal-edit-header">
+                    <h5 class="modal-edit-title">ویرایش محصول</h5>
+                    <button type="button" class="modal-edit-close" onclick="$('#editModal').hide()">×</button>
+                </div>
+                <div class="modal-edit-body">
+                    <form id="edit-product-form" enctype="multipart/form-data">
+                        @csrf
+                        <input type="hidden" name="id" id="edit-id">
 
+                        <div class="modal-edit-form-group">
+                            <label>نام آیتم</label>
+                            <input type="text" name="title" id="edit-title" class="modal-edit-input">
+                        </div>
+
+                        <div class="modal-edit-form-group">
+                            <label>قیمت</label>
+                            <input type="number" name="price" id="edit-price" class="modal-edit-input">
+                        </div>
+
+                        <div class="modal-edit-form-group">
+                            <label>دسته‌بندی</label>
+                            <select name="category_id" id="edit-category" class="modal-edit-input">
+                                <option value="">-- انتخاب کنید --</option>
+                                @foreach($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->title }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="modal-edit-form-group">
+                            <label>وضعیت</label>
+                            <select name="status" id="edit-status" class="modal-edit-input">
+                                <option value="1">موجود</option>
+                                <option value="2">ناموجود</option>
+                                <option value="0">غیرفعال</option>
+                            </select>
+                        </div>
+
+                        <div class="modal-edit-form-group">
+                            <label>تصویر</label>
+                            <input type="file" name="image" class="modal-edit-input">
+                        </div>
+
+                        <!-- نمایش مسیر تصویر -->
+                        <div id="edit-image-path" style="display:none; margin-top: 10px;">
+                            <strong>مسیر تصویر: </strong><span id="image-path"></span>
+                        </div>
+
+                        <div class="modal-edit-form-group">
+                            <label>توضیحات</label>
+                            <textarea name="description" id="edit-description" class="modal-edit-input"></textarea>
+                        </div>
+
+                        <div class="modal-edit-actions">
+                            <button type="submit" class="shine filter-btn ">ذخیره تغییرات</button>
+                        </div>
+                    </form>
+                    <div id="edit-errors" class="modal-edit-errors"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 
 
 @endsection
 
 @section('scripts')
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
 
@@ -388,34 +469,123 @@
 
         // حذف آیتم
         function deleteProduct(productId) {
-            if (confirm('آیا مطمئن هستید که می‌خواهید این محصول را حذف کنید؟')) {
+            Swal.fire({
+                title: 'آیا مطمئن هستید؟',
+                text: 'این محصول برای همیشه حذف خواهد شد!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'بله، حذف کن',
+                cancelButtonText: 'لغو',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
 
-                document.getElementById('page_loading').style.display = 'block'; // نمایش انیمیشن لودینگ
+                    document.getElementById('page_loading').style.display = 'block';
 
-                $.ajax({
-                    url: '/admin/products/' + productId,  // روتی که برای حذف تعریف کردیم
-                    method: 'DELETE',
-                    datatype: 'JSON',
-                    data: {
-                        _token: '{{ csrf_token() }}' // توکن CSRF برای امنیت
-                    },
-                    success: function (response) {
-                        if (response.success) {
-                            $('#product-row-' + productId).remove();  // حذف ردیف از جدول
-                            document.getElementById('page_loading').style.display = 'none'; // مخفی کردن انیمیشن لودینگ
-                            alert('محصول با موفقیت حذف شد!');
-                        } else {
-                            document.getElementById('page_loading').style.display = 'none'; // مخفی کردن انیمیشن لودینگ
-                            alert('خطا در حذف محصول');
+                    $.ajax({
+                        url: '/admin/products/' + productId,
+                        method: 'DELETE',
+                        datatype: 'JSON',
+                        data: {
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function (response) {
+                            document.getElementById('page_loading').style.display = 'none';
+
+                            if (response.success) {
+                                $('#product-row-' + productId).remove();
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'محصول حذف شد',
+                                    text: 'محصول مورد نظر با موفقیت حذف شد.'
+                                });
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'خطا',
+                                    text: 'مشکلی در حذف محصول به وجود آمد.'
+                                });
+                            }
+                        },
+                        error: function () {
+                            document.getElementById('page_loading').style.display = 'none';
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'خطای شبکه',
+                                text: 'در ارسال درخواست مشکلی به وجود آمده است.'
+                            });
                         }
-                    },
-                    error: function (xhr, status, error) {
-                        document.getElementById('page_loading').style.display = 'none'; // مخفی کردن انیمیشن لودینگ
-                        alert('خطا در ارسال درخواست!');
-                    }
-                });
-            }
+                    });
+                }
+            });
         }
+
+
+
+
+        function editProduct(id) {
+            $.get('/admin/products/' + id, function (product) {
+                $('#edit-id').val(product.id);
+                $('#edit-title').val(product.title);
+                $('#edit-price').val(product.price);
+                $('#edit-category').val(product.category_id);
+                $('#edit-status').val(product.status);
+                $('#edit-description').val(product.description);
+
+                // نمایش مسیر تصویر
+                if (product.image) {
+                    $('#edit-image-path').html('<strong>مسیر تصویر: </strong>' + product.image);
+                    $('#edit-image-path').show(); // نمایش مسیر تصویر
+                } else {
+                    $('#edit-image-path').hide(); // اگر تصویری نباشد، مسیر را مخفی کن
+                }
+
+                $('#editModal').show();
+            });
+        }
+
+        $('#edit-product-form').on('submit', function (e) {
+            e.preventDefault();
+
+            let formData = new FormData(this);
+
+            $.ajax({
+                type: 'POST',
+                url: '/admin/products/update', // مسیر آپدیت محصول
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'موفق!',
+                        text: 'محصول با موفقیت ویرایش شد.',
+                        confirmButtonText: 'باشه',
+                        timer: 4000, // زمان بیشتر برای نمایش پیام موفقیت
+                        showConfirmButton: false
+                    });
+
+                    // بسته شدن مدال بعد از نمایش پیغام
+                    setTimeout(() => {
+                        $('#editModal').hide(); // بستن مدال
+                        location.reload(); // رفرش صفحه بعد از بسته شدن مدال
+                    }, 4000); // هماهنگ کردن زمان بسته شدن مدال با زمان نمایش پیام
+                },
+                error: function (xhr) {
+                    let errorMsg = 'خطایی رخ داده است.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    }
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'خطا!',
+                        text: errorMsg,
+                        confirmButtonText: 'باشه'
+                    });
+                }
+            });
+        });
+
 
     </script>
 

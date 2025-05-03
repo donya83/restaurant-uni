@@ -1014,7 +1014,7 @@ body {
 }
 
 /* .notification-btn:hover i {
-    color: #007bff;
+    color: var(--primary-color);
 } */
 
 /* شمارنده نوتیفیکیشن با انیمیشن پالس */
@@ -1393,3 +1393,102 @@ body {
     background-color: rgba(108, 117, 125, 0.15);
     color: #6c757d;
 }
+
+
+/* پس‌زمینه مدال */
+.modal-edit-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: modalEditFadeIn 0.3s ease-in-out;
+}
+
+.modal-edit-dialog {
+    background: #fff;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 100%;
+    animation: modalEditSlideUp 0.4s ease-out forwards;
+    max-height: 90vh; /* محدود کردن ارتفاع مدال */
+    overflow: hidden; /* جلوگیری از بیرون زدن محتوا */
+}
+
+.modal-edit-content {
+    padding: 20px;
+    overflow-y: auto; /* فعال کردن اسکرول عمودی */
+    max-height: 80vh; /* حداکثر ارتفاع بدنه مدال */
+}
+
+.modal-edit-header {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-edit-close {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+}
+
+.modal-edit-title {
+    margin: 0;
+}
+
+.modal-edit-form-group {
+    margin-bottom: 15px;
+    margin-top: 15px;
+}
+
+.modal-edit-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.modal-edit-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px #c19a6b8c;
+}
+
+.modal-edit-btn {
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: 0.3s ease-in-out;
+}
+
+.modal-edit-errors {
+    color: red;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* انیمیشن‌ها */
+@keyframes modalEditFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalEditSlideUp {
+    from { transform: translateY(60px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
