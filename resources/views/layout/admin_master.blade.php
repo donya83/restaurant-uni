@@ -104,7 +104,7 @@
 
             <ul class="sidebar-menu">
                 <li>
-                    <a href="#" class="active">
+                    <a href="/admin" class="active">
                         <i class="fas fa-tachometer-alt"></i>
                         داشبورد
                     </a>
@@ -116,7 +116,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="/admin/categories">
                         <i class="fas fa-list-alt"></i>
                         دسته‌بندی‌ها
                     </a>

@@ -27,7 +27,13 @@ Route::middleware(\App\Http\Middleware\AdminMiddleware::class)->prefix('/admin')
     Route::get('/', [\App\Http\Controllers\AdminController::class, 'index']);
     Route::post('/products/store', [\App\Http\Controllers\AdminController::class, 'product_store']);
     Route::post('/categories/store', [\App\Http\Controllers\AdminController::class, 'category_store']);
-    Route::delete('/products/{id}', [\App\Http\Controllers\AdminController::class, 'delete_product']);
     Route::get('/products/{id}', [\App\Http\Controllers\AdminController::class, 'get_product']);
     Route::post('/products/update', [\App\Http\Controllers\AdminController::class, 'update_product']);
+    Route::delete('/products/{id}', [\App\Http\Controllers\AdminController::class, 'delete_product']);
+
+    Route::get('/categories' , [\App\Http\Controllers\AdminCategoryController::class , 'index']);
+    Route::get('/categories/{id}', [\App\Http\Controllers\AdminCategoryController::class, 'get_category']);
+    Route::post('/categories/update/{id}', [\App\Http\Controllers\AdminCategoryController::class, 'update']);
+    Route::delete('/categories/{id}', [\App\Http\Controllers\AdminCategoryController::class, 'destroy']);
+
 });

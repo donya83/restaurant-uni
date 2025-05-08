@@ -95,15 +95,17 @@
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="جستجو نام محصول..."
                         class="filter-input">
 
-                    <select name="category" class="filter-select">
-                        <option value="">همه دسته‌ها</option>
-                        @foreach($categories as $category)
-                            <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
-                                {{ $category->title }}
-                            </option>
-                        @endforeach
-                    </select>
-
+                        <select name="category" class="filter-select">
+                            <option value="">همه دسته‌ها</option>
+                            @foreach($categories as $category)
+                                @if($category->status == 1) <!-- بررسی وضعیت فعال بودن دسته‌بندی -->
+                                    <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
+                                        {{ $category->title }}
+                                    </option>
+                                @endif
+                            @endforeach
+                        </select>
+                        
                     <select name="status" class="filter-select">
                         <option value="">همه وضعیت‌ها</option>
                         <option value="0" {{ request('status') === '0' ? 'selected' : '' }}>غیرفعال</option>
@@ -279,6 +281,7 @@
             </div>
 
             <form id="add-category-form" method="POST">
+                @csrf
                 <div class="form-group">
                     <label for="category-title">عنوان دسته‌بندی</label>
                     <input type="text" id="category-title" name="title" class="form-control" placeholder="مثال: غذای اصلی">
@@ -305,6 +308,14 @@
                     </select>
                 </div>
 
+                <div class="form-group">
+                    <label for="category-status">وضعیت</label>
+                    <select id="category-status" name="status" class="form-control">
+                        <option value="1">فعال</option>
+                        <option value="0">غیرفعال</option>
+                    </select>
+                </div>
+        
                 <div class="form-actions">
                     <button type="submit" class="shine filter-btn">
                         <i class="fas fa-save"></i>
@@ -319,12 +330,12 @@
 
 
     <!-- Modal ویرایش محصول -->
-    <div id="editModal" class="modal-edit-overlay" style="display:none;">
+    <div id="" class="editModal modal-edit-overlay" style="display:none;">
         <div class="modal-edit-dialog">
             <div class="modal-edit-content">
                 <div class="modal-edit-header">
                     <h5 class="modal-edit-title">ویرایش محصول</h5>
-                    <button type="button" class="modal-edit-close" onclick="$('#editModal').hide()">×</button>
+                    <button type="button" class="modal-edit-close" onclick="$('.editModal').hide()">×</button>
                 </div>
                 <div class="modal-edit-body">
                     <form id="edit-product-form" enctype="multipart/form-data">
@@ -540,7 +551,7 @@
                     $('#edit-image-path').hide(); // اگر تصویری نباشد، مسیر را مخفی کن
                 }
 
-                $('#editModal').show();
+                $('.editModal').show();
             });
         }
 
@@ -567,7 +578,7 @@
 
                     // بسته شدن مدال بعد از نمایش پیغام
                     setTimeout(() => {
-                        $('#editModal').hide(); // بستن مدال
+                        $('.editModal').hide(); // بستن مدال
                         location.reload(); // رفرش صفحه بعد از بسته شدن مدال
                     }, 4000); // هماهنگ کردن زمان بسته شدن مدال با زمان نمایش پیام
                 },

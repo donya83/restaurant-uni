@@ -62,7 +62,7 @@ class AdminController extends Controller
         Category::create([
             'title' => $request->title,
             'type' => $request->type,
-            'status' => 1
+            'status' => $request->status,
         ]);
 
         return response()->json('success');

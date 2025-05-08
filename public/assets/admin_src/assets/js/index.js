@@ -42,6 +42,17 @@ document.getElementById('add-category-btn').addEventListener('click', function (
     }
 });
 
+document.getElementById('add-category-btn1').addEventListener('click', function () {
+    const form = document.getElementById('show-add-category-form1');
+    if (form.style.display === 'none') {
+        form.style.display = 'block';
+        this.innerHTML = '<i class="fas fa-times"></i> انصراف';
+    } else {
+        form.style.display = 'none';
+        this.innerHTML = '<i class="fas fa-plus"></i> افزودن دسته بندی جدید';
+    }
+});
+
 
 // نمایش/مخفی کردن منوی کناری در موبایل
 const sidebar = document.querySelector('.sidebar');
@@ -232,7 +243,7 @@ $(document).ready(function () {
     // زمانی که کاربر روی پس‌زمینه (modal-edit-overlay) کلیک می‌کند، مدال بسته شود
     $('.modal-edit-overlay').click(function (event) {
         if ($(event.target).hasClass('modal-edit-overlay')) {
-            $('#editModal').hide();
+            $('.editModal').hide();
         }
     });
 
