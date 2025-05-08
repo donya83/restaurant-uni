@@ -237,7 +237,6 @@ window.addEventListener('click', function (event) {
 
 
 
-
 // بستن مدال وقتی بیرون از آن کلیک شود
 $(document).ready(function () {
     // زمانی که کاربر روی پس‌زمینه (modal-edit-overlay) کلیک می‌کند، مدال بسته شود

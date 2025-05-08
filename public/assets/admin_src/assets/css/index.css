@@ -32,6 +32,55 @@ body {
     background-color: #f5f5f5;
     color: var(--secondary-color);
     overflow-x: hidden;
+    cursor: url('/assets/admin_src/assets/cursor/HaloMCC.cur'), auto;
+}
+
+.selectable-text {
+    cursor: url('/assets/admin_src/assets/cursor/TextEditor.cur'), text;
+}
+
+input,
+textarea {
+    cursor: url('/assets/admin_src/assets/cursor/TextEditor.cur'), text;
+}
+
+a,
+button,
+.link-area {
+    cursor: url('/assets/admin_src/assets/cursor/LinkSelect.cur'), pointer;
+}
+
+a,
+button,
+.clickable,
+[role="button"],
+[onclick] {
+    cursor: url('/assets/admin_src/assets/cursor/LinkSelect.cur'), pointer;
+}
+
+a:hover {
+    cursor: url('/assets/admin_src/assets/cursor/LinkSelect.cur'), pointer;
+}
+
+a:hover,
+button:hover,
+.clickable:hover,
+[role="button"]:hover,
+[onclick]:hover {
+    cursor: url('/assets/admin_src/assets/cursor/LinkSelect.cur'), pointer;
+}
+
+/* کرسر برای قبل و بعد از عناصر (pseudo-elements) */
+*::before,
+*::after {
+    cursor: url('/assets/admin_src/assets/cursor/LinkSelect.cur'), pointer;
+}
+
+a:disabled,
+button:disabled,
+.disabled-area {
+    cursor: url('/assets/admin_src/assets/cursor/Unavailable.cur'), not-allowed;
+    /* دکمه یا لینک غیرفعال */
 }
 
 .admin-container {

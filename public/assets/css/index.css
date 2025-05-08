@@ -9,6 +9,7 @@
       background-size: cover;
       background-position: center;
       direction: rtl;
+      cursor: url('/assets/cursor/HaloMCC.cur'), auto;
     }
 
     body::before {
@@ -23,17 +24,66 @@
       filter: brightness(0.6);
       /* اگه بک‌گراند خیلی روشنه */
     }
+
+    .selectable-text {
+      cursor: url('/assets/cursor/TextEditor.cur'), text;
+    }
+
+    input,
+    textarea {
+      cursor: url('/assets/cursor/TextEditor.cur'), text;
+    }
+
+    a,
+    button,
+    .link-area {
+      cursor: url('/assets/cursor/LinkSelect.cur'), pointer;
+    }
+
+    a,
+    button,
+    .clickable,
+    [role="button"],
+    [onclick] {
+      cursor: url('/assets/cursor/LinkSelect.cur'), pointer;
+    }
+
+    a:hover {
+      cursor: url('/assets/cursor/LinkSelect.cur'), pointer;
+    }
+
+    a:hover,
+    button:hover,
+    .clickable:hover,
+    [role="button"]:hover,
+    [onclick]:hover {
+      cursor: url('/assets/cursor/LinkSelect.cur'), pointer;
+    }
+
+    *::before,
+    *::after {
+      cursor: url('/assets/cursor/LinkSelect.cur'), pointer;
+    }
+
+    a:disabled,
+    button:disabled,
+    .disabled-area {
+      cursor: url('/assets/cursor/Unavailable.cur'), not-allowed;
+      /* دکمه یا لینک غیرفعال */
+    }
+
+
     ::-moz-selection {
       /* Code for Firefox */
       color: #b88c4a;
       background: #2a2a2a;
-  }
-  
-  ::selection {
+    }
+
+    ::selection {
       color: #b88c4a;
       background: #2a2a2a;
-  }
-  
+    }
+
     html {
       scroll-behavior: smooth;
     }
@@ -1372,25 +1422,32 @@
     }
 
     /* ستاره‌ها به صورت inline-block در موبایل */
-@media (max-width: 767px) {
-  #stars, #starsUser {
-      display: inline-block !important; /* ستاره‌ها را به صورت inline-block نمایش بده */
-  }
+    @media (max-width: 767px) {
 
-  #ratingSection, #yourRatingSection {
-      display: inline-block !important;
-      align-items: center !important;
-  }
+      #stars,
+      #starsUser {
+        display: inline-block !important;
+        /* ستاره‌ها را به صورت inline-block نمایش بده */
+      }
 
-  #rateValue, #userRateValue {
-      font-size: 1rem !important; /* اندازه متن امتیاز */
-  }
+      #ratingSection,
+      #yourRatingSection {
+        display: inline-block !important;
+        align-items: center !important;
+      }
 
-  /* بهبود فاصله‌ها */
-  #ratingSection span, #yourRatingSection span {
-      margin-right: 10px !important;
-  }
-}
+      #rateValue,
+      #userRateValue {
+        font-size: 1rem !important;
+        /* اندازه متن امتیاز */
+      }
+
+      /* بهبود فاصله‌ها */
+      #ratingSection span,
+      #yourRatingSection span {
+        margin-right: 10px !important;
+      }
+    }
 
 
     @keyframes glowbadgesucsses {

@@ -104,7 +104,7 @@
 
             <ul class="sidebar-menu">
                 <li>
-                    <a href="/admin" class="active">
+                    <a href="/admin">
                         <i class="fas fa-tachometer-alt"></i>
                         داشبورد
                     </a>
@@ -241,6 +241,27 @@
     <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
 
     <script src="/assets/admin_src/assets/js/index.js"></script>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const links = document.querySelectorAll('.sidebar-menu a');
+    const currentPath = window.location.pathname;
+
+    links.forEach(link => {
+        const href = link.getAttribute('href');
+
+        // فقط لینک‌هایی که دقیقا با آدرس فعلی برابرند active می‌شن
+        if (href !== '#' && href === currentPath) {
+            link.classList.add('active');
+        }
+
+        link.addEventListener('click', function () {
+            links.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+});
+    </script>
 
     @yield('scripts')
 
