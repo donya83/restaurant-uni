@@ -42,4 +42,19 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    public function adminRoles()
+    {
+        return $this->belongsToMany(AdminRole::class, 'admin_role_user', 'user_id', 'role_id');
+    }
+
+    public function hasAdminPermission($permissionName)
+    {
+        return $this->adminRoles()
+            ->with('permissions')
+            ->get()
+            ->flatMap->permissions
+            ->pluck('name')
+            ->contains($permissionName);
+    }
 }

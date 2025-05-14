@@ -27,7 +27,7 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
     <!-- لینک استایل اصلی سایت -->
     <link rel="stylesheet" href="/assets/admin_src/assets/css/index.css">
-    
+
     @yield('title')
 
     @yield('styles')
@@ -140,9 +140,9 @@
                     </a>
                 </li>
                 <li>
-                    <a href="#">
-                        <i class="fas fa-cog"></i>
-                        تنظیمات
+                    <a href="/admin/roles">
+                        <i class="fa-solid fa-user-gear"></i>
+                        نقش ها
                     </a>
                 </li>
             </ul>
@@ -243,24 +243,25 @@
     <script src="/assets/admin_src/assets/js/index.js"></script>
 
     <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const links = document.querySelectorAll('.sidebar-menu a');
-    const currentPath = window.location.pathname;
 
-    links.forEach(link => {
-        const href = link.getAttribute('href');
+        document.addEventListener('DOMContentLoaded', function () {
+            const links = document.querySelectorAll('.sidebar-menu a');
+            const currentPath = window.location.pathname;
 
-        // فقط لینک‌هایی که دقیقا با آدرس فعلی برابرند active می‌شن
-        if (href !== '#' && href === currentPath) {
-            link.classList.add('active');
-        }
+            links.forEach(link => {
+                const href = link.getAttribute('href');
 
-        link.addEventListener('click', function () {
-            links.forEach(l => l.classList.remove('active'));
-            this.classList.add('active');
+                // فقط لینک‌هایی که دقیقا با آدرس فعلی برابرند active می‌شن
+                if (href !== '#' && href === currentPath) {
+                    link.classList.add('active');
+                }
+
+                link.addEventListener('click', function () {
+                    links.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
         });
-    });
-});
     </script>
 
     @yield('scripts')

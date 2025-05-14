@@ -36,4 +36,6 @@ Route::middleware(\App\Http\Middleware\AdminMiddleware::class)->prefix('/admin')
     Route::post('/categories/update/{id}', [\App\Http\Controllers\AdminCategoryController::class, 'update']);
     Route::delete('/categories/{id}', [\App\Http\Controllers\AdminCategoryController::class, 'destroy']);
 
+    Route::get('/roles', [\App\Http\Controllers\AdminRoleController::class, 'index']);
+    Route::post('/roles/update-permissions/{id}', [\App\Http\Controllers\AdminRoleController::class, 'updatePermissions']);
 });
