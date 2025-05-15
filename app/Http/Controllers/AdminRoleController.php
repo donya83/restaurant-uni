@@ -19,19 +19,19 @@ class AdminRoleController extends Controller
         return view('admin.roles.index', compact('roles', 'allPermissions'));
     }
 
-public function updatePermissions(Request $request, $id)
-{
-    $role = AdminRole::findOrFail($id);
+    public function updatePermissions(Request $request, $id)
+    {
+        $role = AdminRole::findOrFail($id);
 
-    // همون کاری که داشتی می‌کردی
-    $role->permissions()->sync($request->permissions ?? []);
+        // همون کاری که داشتی می‌کردی
+        $role->permissions()->sync($request->permissions ?? []);
 
-    // بازگرداندن پاسخ JSON به AJAX
-    return response()->json([
-        'status' => 'success',
-        'message' => 'دسترسی‌ها با موفقیت به‌روزرسانی شدند.'
-    ]);
-}
+        // بازگرداندن پاسخ JSON به AJAX
+        return response()->json([
+            'status' => 'success',
+            'message' => 'دسترسی‌ها با موفقیت به‌روزرسانی شدند.'
+        ]);
+    }
 
     /**
      * Show the form for creating a new resource.
@@ -44,10 +44,19 @@ public function updatePermissions(Request $request, $id)
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        //
-    }
+public function store(Request $request)
+{
+    // بدون ولیدیشن مستقیم ایجاد کن
+    $role = AdminRole::create([
+        'name' => $request->input('name'),
+    ]);
+
+    return response()->json([
+        'status' => 'success',
+        'message' => 'نقش با موفقیت اضافه شد.',
+        'role' => $role,
+    ]);
+}
 
     /**
      * Display the specified resource.
@@ -76,8 +85,18 @@ public function updatePermissions(Request $request, $id)
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        $role = AdminRole::find($id);
+        if (!$role) {
+            return response()->json(['message' => 'نقش پیدا نشد.'], 404);
+        }
+
+        // اگه لازم باشه قبل حذف دسترسی‌ها رو جدا کنیم
+        $role->permissions()->detach();
+
+        $role->delete();
+
+        return response()->json(['message' => 'نقش با موفقیت حذف شد.']);
     }
 }
