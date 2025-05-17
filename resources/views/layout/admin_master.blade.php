@@ -142,6 +142,12 @@
                 </li> --}}
                 <li>
                     <a href="/admin/roles">
+                        <i class="fa-solid fa-users-gear"></i>
+                        ادمین ها
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/roles">
                         <i class="fa-solid fa-user-gear"></i>
                         نقش ها
                     </a>

@@ -25,6 +25,7 @@ Route::post('/product/rate', [\App\Http\Controllers\MainController::class, 'rate
 
 Route::middleware(\App\Http\Middleware\AdminMiddleware::class)->prefix('/admin')->group(function () {
     Route::get('/', [\App\Http\Controllers\AdminController::class, 'index']);
+    Route::get('/login', [\App\Http\Controllers\AdminLoginController::class, 'index']);
     Route::post('/products/store', [\App\Http\Controllers\AdminController::class, 'product_store']);
     Route::post('/categories/store', [\App\Http\Controllers\AdminController::class, 'category_store']);
     Route::get('/products/{id}', [\App\Http\Controllers\AdminController::class, 'get_product']);
