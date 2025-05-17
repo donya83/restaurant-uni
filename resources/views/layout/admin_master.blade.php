@@ -141,7 +141,7 @@
                     </a>
                 </li> --}}
                 <li>
-                    <a href="/admin/roles">
+                    <a href="/admin/users">
                         <i class="fa-solid fa-users-gear"></i>
                         ادمین ها
                     </a>
