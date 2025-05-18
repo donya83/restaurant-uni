@@ -77,6 +77,11 @@
                     <i class="fas fa-list-ul"></i>
                     لیست دسته بندی ها
                 </h3>
+                <button class="shine filter-btn" id="add-category-btn">
+                    <i class="fas fa-plus"></i>
+                    افزودن دسته‌بندی
+                </button>
+
             </div>
 
 
@@ -165,7 +170,59 @@
     </div>
 
 
+        <!-- فرم افزودن دسته‌بندی جدید (مخفی شده) -->
+    <div class="content-section" id="show-add-category-form" style="display: none;">
+        <div class="section-header">
+            <h3 class="section-title">
+                <i class="fas fa-folder-plus"></i>
+                افزودن دسته‌بندی جدید
+            </h3>
+        </div>
 
+        <form id="add-category-form" method="POST">
+            @csrf
+            <div class="form-group">
+                <label for="category-title">عنوان دسته‌بندی</label>
+                <input type="text" id="category-title" name="title" class="form-control" placeholder="مثال: غذای اصلی">
+            </div>
+
+            <div class="form-group">
+                <label for="category-type">نوع دسته‌بندی</label>
+                <select id="category-type" name="type" class="form-control">
+                    <option value="">-- انتخاب نوع --</option>
+                    <option value="food">غذا</option>
+                    <option value="appetizer">پیش‌غذا</option>
+                    <option value="drink">نوشیدنی</option>
+                    <option value="dessert">دسر</option>
+                    <option value="ice_cream">بستنی</option>
+                    <option value="cake">کیک</option>
+                    <option value="coffee">قهوه</option>
+                    <option value="tea">چای</option>
+                    <option value="milkshake">میلک‌شیک</option>
+                    <option value="smoothie">اسموتی</option>
+                    <option value="kids">کودک</option>
+                    <option value="diet">رژیمی</option>
+                    <option value="vegan">گیاه‌خواری</option>
+                    <option value="special">ویژه</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="category-status">وضعیت</label>
+                <select id="category-status" name="status" class="form-control">
+                    <option value="1">فعال</option>
+                    <option value="0">غیرفعال</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="shine filter-btn">
+                    <i class="fas fa-save"></i>
+                    ذخیره دسته‌بندی
+                </button>
+            </div>
+        </form>
+    </div>
 
     </div>
 
@@ -239,69 +296,69 @@
 
 
 
-// حذف دسته‌بندی
-// حذف دسته‌بندی
-function deleteCategory(categoryId) {
-    Swal.fire({
-        title: 'آیا مطمئن هستید؟',
-        text: 'این دسته‌بندی برای همیشه حذف خواهد شد!',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'بله، حذف کن',
-        cancelButtonText: 'لغو',
-        reverseButtons: true
-    }).then((result) => {
-        if (result.isConfirmed) {
+        // حذف دسته‌بندی
+        // حذف دسته‌بندی
+        function deleteCategory(categoryId) {
+            Swal.fire({
+                title: 'آیا مطمئن هستید؟',
+                text: 'این دسته‌بندی برای همیشه حذف خواهد شد!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'بله، حذف کن',
+                cancelButtonText: 'لغو',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
 
-            document.getElementById('page_loading').style.display = 'block';
+                    document.getElementById('page_loading').style.display = 'block';
 
-            $.ajax({
-                url: '/admin/categories/' + categoryId, // مسیر حذف دسته‌بندی
-                method: 'DELETE',
-                datatype: 'JSON',
-                data: {
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function (response) {
-                    document.getElementById('page_loading').style.display = 'none';
+                    $.ajax({
+                        url: '/admin/categories/' + categoryId, // مسیر حذف دسته‌بندی
+                        method: 'DELETE',
+                        datatype: 'JSON',
+                        data: {
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function (response) {
+                            document.getElementById('page_loading').style.display = 'none';
 
-                    if (response.success) {
-                        $('#category-row-' + categoryId).remove(); // حذف از DOM
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'دسته‌بندی حذف شد',
-                            text: response.message
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                // رفرش صفحه پس از حذف موفقیت‌آمیز
-                                location.reload();
+                            if (response.success) {
+                                $('#category-row-' + categoryId).remove(); // حذف از DOM
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'دسته‌بندی حذف شد',
+                                    text: response.message
+                                }).then((result) => {
+                                    if (result.isConfirmed) {
+                                        // رفرش صفحه پس از حذف موفقیت‌آمیز
+                                        location.reload();
+                                    }
+                                });
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'خطا',
+                                    text: response.message // نمایش پیام خطا از سمت سرور
+                                });
                             }
-                        });
-                    } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'خطا',
-                            text: response.message // نمایش پیام خطا از سمت سرور
-                        });
-                    }
-                },
-                error: function (xhr) {
-                    document.getElementById('page_loading').style.display = 'none';
-                    let message = 'خطایی در حذف دسته‌بندی رخ داد.';
-                    if (xhr.responseJSON && xhr.responseJSON.message) {
-                        message = xhr.responseJSON.message; // پیام خطا از سمت سرور
-                    }
+                        },
+                        error: function (xhr) {
+                            document.getElementById('page_loading').style.display = 'none';
+                            let message = 'خطایی در حذف دسته‌بندی رخ داد.';
+                            if (xhr.responseJSON && xhr.responseJSON.message) {
+                                message = xhr.responseJSON.message; // پیام خطا از سمت سرور
+                            }
 
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'عملیات ناموفق',
-                        text: message // نمایش پیغام خطا
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'عملیات ناموفق',
+                                text: message // نمایش پیغام خطا
+                            });
+                        }
                     });
                 }
             });
         }
-    });
-}
 
 
 
@@ -361,6 +418,48 @@ function deleteCategory(categoryId) {
             });
         });
 
+        // نمایش/مخفی کردن فرم افزودن دسته بندی
+        document.getElementById('add-category-btn').addEventListener('click', function () {
+            const form = document.getElementById('show-add-category-form');
+            if (form.style.display === 'none') {
+                form.style.display = 'block';
+                this.innerHTML = '<i class="fas fa-times"></i> انصراف';
+            } else {
+                form.style.display = 'none';
+                this.innerHTML = '<i class="fas fa-plus"></i> افزودن دسته بندی جدید';
+            }
+        });
+
+
+                // ارسال دسته بندی ها سمت سرور
+        $('#add-category-form').submit(function (e) {
+            e.preventDefault();
+            document.getElementById('page_loading').style.display = 'block';
+
+            var formdata = new FormData(this);
+
+            $.ajax({
+                url: '/admin/categories/store',
+                data: formdata,
+                datatype: 'JSON',
+                processData: false,
+                contentType: false,
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                success: function (response) {
+                    if (response === 'success') {
+                        location.reload();
+                    } else {
+                        document.getElementById('page_loading').style.display = 'none';
+                    }
+                },
+                error: function () {
+                    document.getElementById('page_loading').style.display = 'none';
+                }
+            });
+        });
 
     </script>
 

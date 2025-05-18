@@ -68,6 +68,18 @@ class AdminCategoryController extends Controller
         return response()->json('success');
     }
 
+
+        public function category_store(Request $request)
+    {
+        Category::create([
+            'title' => $request->title,
+            'type' => $request->type,
+            'status' => $request->status,
+        ]);
+
+        return response()->json('success');
+    }
+
     /**
      * Display the specified resource.
      */
