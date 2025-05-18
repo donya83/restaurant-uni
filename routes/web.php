@@ -44,4 +44,7 @@ Route::middleware(\App\Http\Middleware\AdminMiddleware::class)->prefix('/admin')
 
     Route::get('/users', [\App\Http\Controllers\AdminUserController::class, 'index']);
     Route::post('/users/store', [\App\Http\Controllers\AdminUserController::class, 'store']);
+    Route::get('/users/{id}/edit', [\App\Http\Controllers\AdminUserController::class, 'edit']);
+    Route::post('/users/update', [\App\Http\Controllers\AdminUserController::class, 'update']);
+    Route::delete('/users/delete/{id}', [\App\Http\Controllers\AdminUserController::class, 'destroy']);
 });

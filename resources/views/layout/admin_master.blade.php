@@ -110,12 +110,12 @@
                         داشبورد
                     </a>
                 </li>
-                <li>
+                {{-- <li>
                     <a href="#">
                         <i class="fas fa-utensils"></i>
                         منوی غذاها
                     </a>
-                </li>
+                </li> --}}
                 <li>
                     <a href="/admin/categories">
                         <i class="fas fa-list-alt"></i>

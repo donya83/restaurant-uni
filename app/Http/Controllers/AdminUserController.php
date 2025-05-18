@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Admin;
 use App\Models\AdminRole;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Carbon\Carbon;
 
 class AdminUserController extends Controller
 {
@@ -13,14 +15,28 @@ class AdminUserController extends Controller
      */
     public function index(Request $request)
     {
-        $admins = Admin::with('role')->paginate(10); // می‌تونی فیلتر اضافه کنی
-        $roles  = AdminRole::all();
+        $query = Admin::query();
+
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('role_id')) {
+            $query->where('role_id', $request->role_id);
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $admins = $query->latest()->paginate(10);
+        $roles = AdminRole::all(); // برای فیلتر نقش‌ها
 
         return view('admin.user.index', [
             'admins' => $admins,
             'roles'  => $roles,
         ]);
-    }   
+    }
     /**
      * Show the form for creating a new resource.
      */
@@ -32,17 +48,38 @@ class AdminUserController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-public function store(Request $request)
-{
-    Admin::create([
-        'name' => $request->name,
-        'email' => $request->email,
-        'password' => bcrypt($request->password),
-        'role_id' => $request->role_id,
-    ]);
+    public function store(Request $request)
+    {
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $file_type = $file->extension();
+            $file_base_name = rand(100, 999);
+            $file_name = $file_base_name . '-' . time() . '.' . $file_type;
 
-    return response()->json(['message' => 'ادمین ایجاد شد.']);
-}
+            $path = 'uploads/admins/';
+            $destination = public_path($path);
+
+            if (!File::exists($destination)) {
+                File::makeDirectory($destination, 0777, true);
+            }
+
+            $file->move($destination, $file_name);
+            $image_path = '/' . $path . $file_name;
+        } else {
+            $image_path = null;
+        }
+
+        Admin::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => bcrypt($request->password),
+            'role_id' => $request->role_id,
+            'image_url' => $image_path,
+            'status' => $request->status,
+        ]);
+
+        return response()->json(['message' => 'کاربر با موفقیت ایجاد شد.']);
+    }
     /**
      * Display the specified resource.
      */
@@ -54,24 +91,52 @@ public function store(Request $request)
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
-        //
+        $admin = Admin::findOrFail($id);
+        return response()->json($admin);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request)
     {
-        //
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $file_type = $file->extension();
+            $file_base_name = rand(100, 999);
+            $file_name = $file_base_name . '-' . time() . '.' . $file_type;
+
+            $path = 'uploads/admins/';
+            $destination = public_path($path);
+
+            if (!File::exists($destination)) {
+                File::makeDirectory($destination, 0777, true);
+            }
+
+            $file->move($destination, $file_name);
+            $image_path = '/' . $path . $file_name;
+        } else {
+            $image_path = null;
+        }
+        $admin = Admin::findOrFail($request->id);
+        $admin->update([
+            'name' => $request->name,
+            'email' => $request->email,
+            'role_id' => $request->role_id,
+            'image_url' => $image_path,
+            'status' => $request->status,
+        ]);
+
+        return response()->json(['message' => 'ویرایش انجام شد.']);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        $admin = Admin::findOrFail($id);
+        $admin->delete();
+
+        return response()->json(['message' => 'کاربر حذف شد']);
     }
 }
