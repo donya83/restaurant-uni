@@ -200,42 +200,44 @@ $.ajaxSetup({
 
     
 
-    $('.permission-form').on('submit', function (e) {
-        e.preventDefault();
+$('.permission-form').on('submit', function (e) {
+    e.preventDefault();
 
-        const form = $(this);
-        const roleId = form.data('role-id');
-        const formData = new FormData(this);
+    const form = $(this);
+    const roleId = form.data('role-id');
+    const formData = new FormData(this);
 
-        $.ajax({
-            type: 'POST',
-            url: '/admin/roles/update-permissions/' + roleId,
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function () {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'موفق!',
-                    text: 'دسترسی‌ها با موفقیت به‌روزرسانی شدند.',
-                    showConfirmButton: false,
-                    timer: 3000
-                });
-            },
-            error: function (xhr) {
-                let errorMsg = 'خطایی رخ داد.';
-                if (xhr.responseJSON?.message) {
-                    errorMsg = xhr.responseJSON.message;
-                }
-                Swal.fire({
-                    icon: 'error',
-                    title: 'خطا!',
-                    text: errorMsg
-                });
+    $.ajax({
+        type: 'POST',
+        url: '/admin/roles/update-permissions/' + roleId,
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'موفق!',
+                text: 'دسترسی‌ها با موفقیت به‌روزرسانی شدند.',
+                showConfirmButton: false,
+                timer: 2000
+            }).then(() => {
+                // بعد از بسته شدن SweetAlert صفحه رفرش بشه
+                location.reload();
+            });
+        },
+        error: function (xhr) {
+            let errorMsg = 'خطایی رخ داد.';
+            if (xhr.responseJSON?.message) {
+                errorMsg = xhr.responseJSON.message;
             }
-        });
+            Swal.fire({
+                icon: 'error',
+                title: 'خطا!',
+                text: errorMsg
+            });
+        }
     });
-
+});
 
 
 
@@ -280,6 +282,8 @@ $.ajaxSetup({
         });
     });
 
+
+    
 
 $(document).on('click', '.delete-role-btn', function() {
     const form = $(this).closest('form.permission-form');

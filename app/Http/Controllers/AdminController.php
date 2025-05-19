@@ -14,8 +14,22 @@ class AdminController extends Controller
     /**
      * Display a listing of the resource.
      */
+
+    public function __construct()
+    {
+        $this->middleware('permission:view_dashboard')->only('index');
+        $this->middleware('permission:manage_products')->only([
+            'product_store',
+            'delete_product',
+            'update_product'
+        ]);
+        $this->middleware('permission:manage_categories')->only('category_store');
+    }
+
+
     public function index(Request $request)
     {
+        
         $query = Product::with('get_category')->latest();
 
         if ($request->filled('search')) {
@@ -181,15 +195,13 @@ class AdminController extends Controller
             'status' => $request->status,
             'description' => $request->description,
         ]);
-    
+
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('products', 'public');
             $product->image_url = '/storage/' . $path;
             $product->save();
         }
-    
+
         return response()->json(['message' => 'محصول با موفقیت به‌روزرسانی شد.']);
     }
-    
-
 }

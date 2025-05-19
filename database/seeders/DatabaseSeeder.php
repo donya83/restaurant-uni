@@ -23,5 +23,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call(AdminRolesSeeder::class);
 
+        $this->call(AdminSeeder::class);
+
     }
 }

@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Auth;
+
 
 class AdminMiddleware
 {
@@ -15,6 +17,20 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
+        // if (!session()->has('admin_id')) {
+        //     return redirect('/admin/login');
+        // }
+    //     if (!Auth::guard('admin')->check()) {
+    //     return redirect()->route('admin.login');
+    // }
+
+    if (!Auth::guard('admin')->check()) {
+            // اگه مسیر درخواست لاگین نبود، ریدایرکت کن
+            if (!$request->is('admin/login')) {
+                return redirect()->route('admin.login');
+            }
+        }
+
         return $next($request);
     }
 }

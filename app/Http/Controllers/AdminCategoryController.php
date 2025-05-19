@@ -11,6 +11,17 @@ class AdminCategoryController extends Controller
     /**
      * Display a listing of the resource.
      */
+    public function __construct()
+    {
+        $this->middleware('permission:manage_categories')->only([
+            'index',
+            'store',
+            'edit',
+            'update',
+            'destroy'
+        ]);
+    }
+
     public function index(Request $request)
     {
 
@@ -69,7 +80,7 @@ class AdminCategoryController extends Controller
     }
 
 
-        public function category_store(Request $request)
+    public function category_store(Request $request)
     {
         Category::create([
             'title' => $request->title,

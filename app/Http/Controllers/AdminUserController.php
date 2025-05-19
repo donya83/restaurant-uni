@@ -13,6 +13,18 @@ class AdminUserController extends Controller
     /**
      * Display a listing of the resource.
      */
+
+    public function __construct()
+    {
+        $this->middleware('permission:manage_users')->only([
+            'index',
+            'store',
+            'edit',
+            'update',
+            'destroy'
+        ]);
+    }
+
     public function index(Request $request)
     {
         $query = Admin::query();
@@ -22,15 +34,17 @@ class AdminUserController extends Controller
         }
 
         if ($request->filled('role_id')) {
-            $query->where('role_id', $request->role_id);
+            $query->whereHas('roles', function ($q) use ($request) {
+                $q->where('id', $request->role_id);
+            });
         }
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
-        $admins = $query->latest()->paginate(10);
-        $roles = AdminRole::all(); // برای فیلتر نقش‌ها
+        $admins = $query->with('roles')->latest()->paginate(10);
+        $roles = AdminRole::all();
 
         return view('admin.user.index', [
             'admins' => $admins,

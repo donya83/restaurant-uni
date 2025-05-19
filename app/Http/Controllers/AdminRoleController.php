@@ -11,6 +11,18 @@ class AdminRoleController extends Controller
     /**
      * Display a listing of the resource.
      */
+        public function __construct()
+    {
+        $this->middleware('permission:manage_roles')->only([
+            'index',
+            'store',
+            'edit',
+            'update',
+            'destroy',
+            'updatePermissions'
+        ]);
+    }
+
     public function index()
     {
         $roles = AdminRole::with('permissions')->get();

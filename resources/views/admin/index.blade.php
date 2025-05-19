@@ -82,10 +82,10 @@
                         <i class="fas fa-plus"></i>
                         افزودن آیتم جدید
                     </button>
-                    <button class="shine" id="add-category-btn">
+                    {{-- <button class="shine" id="add-category-btn">
                         <i class="fas fa-plus"></i>
                         افزودن دسته‌بندی
-                    </button>
+                    </button> --}}
                 </div>
             </div>
 

@@ -20,6 +20,7 @@ class AdminRole extends Model
     {
         return $this->belongsToMany(AdminPermission::class, 'admin_permission_role', 'role_id', 'permission_id');
     }
+    
 
     public function users()
     {

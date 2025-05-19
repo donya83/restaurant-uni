@@ -15,17 +15,45 @@ class AdminRolesSeeder extends Seeder
      */
     public function run(): void
     {
-        $viewDashboard = AdminPermission::firstOrCreate(['name' => 'view-dashboard']);
-        $manageProducts = AdminPermission::firstOrCreate(['name' => 'manage-products']);
-        $manageCategories = AdminPermission::firstOrCreate(['name' => 'manage-categories']);
+    //     $viewDashboard = AdminPermission::firstOrCreate(['name' => 'view-dashboard']);
+    //     $manageProducts = AdminPermission::firstOrCreate(['name' => 'manage-products']);
+    //     $manageCategories = AdminPermission::firstOrCreate(['name' => 'manage-categories']);
 
-        $admin = AdminRole::firstOrCreate(['name' => 'admin']);
-        $productAdmin = AdminRole::firstOrCreate(['name' => 'product-admin']);
+    //     $admin = AdminRole::firstOrCreate(['name' => 'admin']);
+    //     $productAdmin = AdminRole::firstOrCreate(['name' => 'product-admin']);
 
-        $admin->permissions()->sync([$viewDashboard->id, $manageProducts->id, $manageCategories->id]);
-        $productAdmin->permissions()->sync([$viewDashboard->id, $manageProducts->id]);
+    //     $admin->permissions()->sync([$viewDashboard->id, $manageProducts->id, $manageCategories->id]);
+    //     $productAdmin->permissions()->sync([$viewDashboard->id, $manageProducts->id]);
 
-        $user = User::first();
-        $user?->adminRoles()->sync([$admin->id]);
+    //     $user = User::first();
+    //     $user?->adminRoles()->sync([$admin->id]);
+    
+     // دسترسی‌ها
+        $viewDashboard = AdminPermission::firstOrCreate(['name' => 'view_dashboard']);
+        $manageProducts = AdminPermission::firstOrCreate(['name' => 'manage_products']);
+        $manageCategories = AdminPermission::firstOrCreate(['name' => 'manage_categories']);
+
+        // نقش‌ها
+        $admin = AdminRole::firstOrCreate(['name' => 'مدیر کل']);
+        $productAdmin = AdminRole::firstOrCreate(['name' => 'ادمین محصولات']);
+
+        // اتصال دسترسی‌ها به نقش‌ها
+        $admin->permissions()->sync([
+            $viewDashboard->id,
+            $manageProducts->id,
+            $manageCategories->id
+        ]);
+
+        $productAdmin->permissions()->sync([
+            $viewDashboard->id,
+            $manageProducts->id
+        ]);
+
+        // اتصال یک کاربر (ادمین) به نقش "مدیر کل" — در صورت وجود
+        $user = \App\Models\Admin::first();
+        if ($user) {
+            $user->roles()->sync([$admin->id]);
+        }
     }
+
 }

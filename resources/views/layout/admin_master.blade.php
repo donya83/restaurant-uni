@@ -104,24 +104,28 @@
             </div>
 
             <ul class="sidebar-menu">
-                <li>
-                    <a href="/admin">
-                        <i class="fas fa-tachometer-alt"></i>
-                        داشبورد
-                    </a>
-                </li>
+                @if(auth('admin')->user()->hasPermission('view_dashboard'))
+                    <li>
+                        <a href="/admin">
+                            <i class="fas fa-tachometer-alt"></i>
+                            داشبورد
+                        </a>
+                    </li>
+                @endif
                 {{-- <li>
                     <a href="#">
                         <i class="fas fa-utensils"></i>
                         منوی غذاها
                     </a>
                 </li> --}}
-                <li>
-                    <a href="/admin/categories">
-                        <i class="fas fa-list-alt"></i>
-                        دسته‌بندی‌ها
-                    </a>
-                </li>
+                @if(auth('admin')->user()->hasPermission('manage_categories'))
+                    <li>
+                        <a href="/admin/categories">
+                            <i class="fas fa-list-alt"></i>
+                            دسته‌بندی‌ها
+                        </a>
+                    </li>
+                @endif
                 {{-- <li>
                     <a href="#">
                         <i class="fas fa-shopping-basket"></i>
@@ -140,27 +144,43 @@
                         آمار و گزارشات
                     </a>
                 </li> --}}
+                @if(auth('admin')->user()->hasPermission('manage_users'))
+                    <li>
+                        <a href="/admin/users">
+                            <i class="fa-solid fa-users-gear"></i>
+                            ادمین ها
+                        </a>
+                    </li>
+                @endif
+                @if(auth('admin')->user()->hasPermission('manage_roles'))
+                    <li>
+                        <a href="/admin/roles">
+                            <i class="fa-solid fa-user-gear"></i>
+                            نقش ها
+                        </a>
+                    </li>
+                @endif
                 <li>
-                    <a href="/admin/users">
-                        <i class="fa-solid fa-users-gear"></i>
-                        ادمین ها
-                    </a>
-                </li>
-                <li>
-                    <a href="/admin/roles">
-                        <i class="fa-solid fa-user-gear"></i>
-                        نقش ها
+                    <a href="/admin/logout">
+                        <i class="fa-solid fa-person-from-portal"></i>
+                        خروج از حساب
                     </a>
                 </li>
             </ul>
 
+            @php
+                $admin = Auth::guard('admin')->user();
+            @endphp
+
             <div class="sidebar-footer">
                 <div class="user-profile">
-                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="مدیریت" class="user-avatar floating">
-                    <h4 class="user-name">علیرضا محمدی</h4>
-                    <span class="user-role">مدیر رستوران</span>
+                    <img src="{{ $admin->image_url ?? 'https://randomuser.me/api/portraits/men/32.jpg' }}"
+                        alt="{{ $admin->name }}" class="user-avatar floating">
+                    <h4 class="user-name">{{ $admin->name }}</h4>
+                    <span class="user-role">{{ $admin->role->name ?? 'مدیر' }}</span>
                 </div>
             </div>
+
         </div>
 
 

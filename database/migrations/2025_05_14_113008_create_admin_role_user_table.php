@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('admin_role_user', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('admin_id')->constrained('admins')->onDelete('cascade');
             $table->foreignId('role_id')->constrained('admin_roles')->onDelete('cascade');
             $table->timestamps();
         });

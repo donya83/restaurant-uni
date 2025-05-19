@@ -167,7 +167,15 @@
 
                             <td>{{ $admin->name }}</td>
                             <td>{{ $admin->email }}</td>
-                            <td>{{ $admin->role->name ?? '---' }}</td>
+                            {{-- <td>{{ $admin->role->name ?? '---' }}</td> --}}
+                            <td>
+                                @if($admin->roles->isNotEmpty())
+                                    {{ $admin->roles->pluck('name')->implode('، ') }}
+                                @else
+                                    ---
+                                @endif
+                            </td>
+
                             <td>{{ jdate($admin->created_at)->format('Y/m/d') }}</td>
                             @php
                                 switch ($admin->status) {
