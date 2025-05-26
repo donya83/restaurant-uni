@@ -91,42 +91,6 @@ buttons.forEach(button => {
 });
 
 
-document.addEventListener('DOMContentLoaded', function () {
-    // نمایش پاپ‌آپ تایید خروج
-    document.querySelector('.logout-btn').addEventListener('click', function () {
-        document.getElementById('logoutModal').style.display = 'flex';
-    });
-
-    // تایید خروج
-    document.getElementById('confirmLogout').addEventListener('click', function () {
-        // نمایش پیغام موفقیت
-        document.getElementById('exitMessage').style.display = 'block';
-
-        // بعد از 3 ثانیه، پیغام رو مخفی کنیم
-        setTimeout(function () {
-            document.getElementById('exitMessage').style.display = 'none';
-        }, 3000); // 3 ثانیه
-
-        // هدایت کاربر به صفحه خروج (در صورت نیاز)
-        setTimeout(function () {
-            window.location.href = "/logout"; // آدرس لاگ‌اوت خودت رو بزار اینجا
-        }, 3000); // بعد از 3 ثانیه به صفحه خروج هدایت میشه
-    });
-
-    // لغو خروج
-    document.getElementById('cancelLogout').addEventListener('click', function () {
-        document.getElementById('logoutModal').style.display = 'none';
-    });
-
-    // بسته شدن modal با کلیک بیرون
-    window.addEventListener('click', function (e) {
-        const modal = document.getElementById('logoutModal');
-        if (e.target === modal) {
-            modal.style.display = 'none';
-        }
-    });
-});
-
 
 // // نمایش/مخفی کردن منوی نوتیفیکیشن
 // const notificationBtn = document.getElementById('notification-btn');
