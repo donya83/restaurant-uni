@@ -11,10 +11,16 @@ class AdminRole extends Model
 
     protected $guarded = [];
 
-    public function admins()
+    // public function admins()
+    // {
+    //     return $this->hasMany(Admin::class, 'role_id');
+    // }
+
+        public function admins()
     {
-        return $this->hasMany(Admin::class, 'role_id');
+        return $this->belongsToMany(Admin::class, 'admin_role_user', 'role_id', 'admin_id');
     }
+
     
     public function permissions()
     {

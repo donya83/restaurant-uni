@@ -83,14 +83,21 @@ class AdminUserController extends Controller
             $image_path = null;
         }
 
-        Admin::create([
+        $admin = Admin::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => bcrypt($request->password),
-            'role_id' => $request->role_id,
+            // 'role_id' => $request->role_id,
             'image_url' => $image_path,
             'status' => $request->status,
         ]);
+
+                if ($request->filled('role_id')) {
+            // اگر فقط یک نقش دارید و role_id عدد است
+            $admin->roles()->sync([$request->role_id]);
+            // اگر چند نقش است: $admin->roles()->sync($request->role_ids);
+        }
+
 
         return response()->json(['message' => 'کاربر با موفقیت ایجاد شد.']);
     }
@@ -135,10 +142,16 @@ class AdminUserController extends Controller
         $admin->update([
             'name' => $request->name,
             'email' => $request->email,
-            'role_id' => $request->role_id,
+            // 'role_id' => $request->role_id,
             'image_url' => $image_path,
             'status' => $request->status,
         ]);
+
+                // به‌روزرسانی نقش(ها)
+        if ($request->filled('role_id')) {
+            $admin->roles()->sync([$request->role_id]);
+        }
+
 
         return response()->json(['message' => 'ویرایش انجام شد.']);
     }
